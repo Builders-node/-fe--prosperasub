@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Lock } from "lucide-react";
+import { Copy, Eye, EyeOff, Lock } from "lucide-react";
 import { toast } from "sonner";
 import { accountApi } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
@@ -10,21 +10,24 @@ import { tr } from "@/lib/tr";
 /**
  * The business's till PIN: staff type it after scanning a customer's QR to
  * record a collection without signing in (components/till/TillCollectCard).
- * The server stores only a hash and never sends the PIN back; only the owner
- * (or an admin) may change it — anyone else is told so by the API.
+ * It's a staff code, not a secret from the business, so the team sees it here
+ * to tell staff (the till itself still checks a hash, with lockout). Only the
+ * owner (or an admin) may change it — anyone else is told so by the API. A PIN
+ * saved before the server kept a plain copy comes back as null: set it again.
  */
 export function TillPinForm({ providerId }: { providerId: string }) {
   const qc = useQueryClient();
   const key = ["till-pin", providerId];
   const [pin, setPin] = useState("");
   const [editing, setEditing] = useState(false);
+  const [hidden, setHidden] = useState(false);
 
   const { data } = useQuery({
     queryKey: key,
     queryFn: async () => {
       const { data, error } = await accountApi(`/account/providers/${providerId}/till-pin`);
       if (error) throw error;
-      return data as { set: boolean; updatedAt: string | null };
+      return data as { set: boolean; updatedAt: string | null; pin?: string | null };
     },
   });
   const save = useMutation({
@@ -42,6 +45,12 @@ export function TillPinForm({ providerId }: { providerId: string }) {
     onError: (e) => toast.error(e instanceof Error ? e.message : tr("Could not save the PIN")),
   });
 
+  const copyPin = async () => {
+    if (!data?.pin) return;
+    try { await navigator.clipboard.writeText(data.pin); toast.success(tr("PIN copied")); }
+    catch { toast.error(tr("Could not copy the PIN")); }
+  };
+
   const showForm = editing || data?.set === false;
   return (
     <div className="mt-4 rounded-radius-md bg-inset p-3">
@@ -51,9 +60,9 @@ export function TillPinForm({ providerId }: { providerId: string }) {
       {showForm ? (
         <div className="mt-2 flex gap-2">
           <Input
-            type="password"
+            type="text"
             inputMode="numeric"
-            autoComplete="new-password"
+            autoComplete="off"
             maxLength={6}
             placeholder={tr("4–6 digits")}
             value={pin}
@@ -66,9 +75,32 @@ export function TillPinForm({ providerId }: { providerId: string }) {
           )}
         </div>
       ) : (
-        <div className="mt-2 flex items-center gap-3">
-          <span className="text-body text-foreground">{tr("Set")}{data?.updatedAt ? ` · ${new Date(data.updatedAt).toLocaleDateString()}` : ""}</span>
-          <Button size="sm" variant="secondary" onClick={() => setEditing(true)}>{tr("Change")}</Button>
+        <div className="mt-2">
+          {data?.pin ? (
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="rounded-radius-sm bg-card px-3 py-1.5 font-mono text-heading font-semibold tracking-[0.3em] text-foreground" aria-label={tr("Till PIN")}>
+                {hidden ? "•".repeat(data.pin.length) : data.pin}
+              </span>
+              <Button size="icon" variant="ghost" className="h-8 w-8" aria-label={hidden ? tr("Show PIN") : tr("Hide PIN")} onClick={() => setHidden((h) => !h)}>
+                {hidden ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+              </Button>
+              <Button size="icon" variant="ghost" className="h-8 w-8" aria-label={tr("Copy PIN")} onClick={copyPin}>
+                <Copy className="h-4 w-4" />
+              </Button>
+              <Button size="sm" variant="secondary" onClick={() => setEditing(true)}>{tr("Change")}</Button>
+            </div>
+          ) : (
+            <div className="flex items-center gap-3">
+              <span className="text-body text-foreground">{tr("Set")}{data?.updatedAt ? ` · ${new Date(data.updatedAt).toLocaleDateString()}` : ""}</span>
+              <Button size="sm" variant="secondary" onClick={() => setEditing(true)}>{tr("Change")}</Button>
+            </div>
+          )}
+          {data?.set && !data.pin && (
+            <p className="mt-1.5 text-meta text-muted-foreground">{tr("Set the PIN once more to see it here.")}</p>
+          )}
+          {data?.pin && data.updatedAt && (
+            <p className="mt-1.5 text-meta text-muted-foreground">{tr("Set {date}", { date: new Date(data.updatedAt).toLocaleDateString() })}</p>
+          )}
         </div>
       )}
     </div>
