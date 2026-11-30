@@ -8,7 +8,9 @@ import { MobileActionSheet } from "@/components/admin/MobileActionSheet";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { SortHeader } from "@/components/ui/sort-header";
+import { useTableSort } from "@/lib/table/useTableSort";
 import { Spinner } from "@/components/ui/spinner";
 import {
   Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter,
@@ -62,6 +64,13 @@ const Locations = () => {
       data.forEach((r: any) => { if (r.residence) map[r.residence] = (map[r.residence] ?? 0) + 1; });
       return map;
     },
+  });
+
+  const sort = useTableSort(residences, {
+    name: (r) => r.name,
+    status: (r) => (r.is_active ? 0 : 1),
+    sort: (r) => r.sort_order,
+    subs: (r) => counts[r.name] ?? 0,
   });
 
   const openNew = () => { setEditing("new"); setForm({ ...EMPTY, sort_order: residences.length }); };
@@ -138,47 +147,68 @@ const Locations = () => {
               <Plus className="h-4 w-4" />{" "}{tr("New Location")}</Button>
           }
         >
-          <div className="space-y-3">
-            {residences.map((r) => (
-              <div key={r.id} className="flex items-center gap-4 rounded-radius-md bg-card p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-radius-md bg-muted">
-                  <MapPin className="h-5 w-5 text-muted-foreground" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-bold text-foreground">{r.name}</span>
-                    <StatusPill status={r.is_active ? "active" : "inactive"} />
-                  </div>
-                  <p className="mt-0.5 text-xs text-muted-foreground">{(counts[r.name] ?? 0) !== 1 ? trx("Sort #{sort_order} · {value} active subscriptions", { sort_order: r.sort_order, value: counts[r.name] ?? 0 }) : trx("Sort #{sort_order} · {value} active subscription", { sort_order: r.sort_order, value: counts[r.name] ?? 0 })}
-                  </p>
-                </div>
-                {/* Three unlabelled 32px icons whose only explanation was a
-                    hover title (and two had none). A desktop gets the words;
-                    a phone gets one 44px target that opens a labelled sheet. */}
-                <div className="hidden shrink-0 gap-1 md:flex">
-                  <Button size="sm" variant="ghost" disabled={toggleMutation.isPending} onClick={() => toggleActive(r)}
-                    aria-label={`${r.is_active ? "Hide" : "Enable"} ${r.name}`}>
-                    {r.is_active ? <EyeOff /> : <Eye />}
-                    {r.is_active ? tr("Hide") : tr("Enable")}
-                  </Button>
-                  <Button size="sm" variant="ghost" onClick={() => openEdit(r)} aria-label={tr("Edit {name}", { name: r.name })}>
-                    <Pencil />{" "}{tr("Edit")}</Button>
-                  <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => setDeleteTarget(r)}
-                    aria-label={tr("Delete {name}", { name: r.name })}>
-                    <Trash2 />{" "}{tr("Delete")}</Button>
-                </div>
-                <MobileActionSheet
-                  title={r.name}
-                  className="h-11 w-11 shrink-0 md:hidden"
-                  actions={[
-                    { label: r.is_active ? tr("Hide") : tr("Enable"), icon: r.is_active ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />, onClick: () => toggleActive(r), disabled: toggleMutation.isPending },
-                    { label: tr("Edit"), icon: <Pencil className="h-4 w-4" />, onClick: () => openEdit(r) },
-                    { label: tr("Delete…"), icon: <Trash2 className="h-4 w-4" />, danger: true, onClick: () => setDeleteTarget(r) },
-                  ]}
-                />
-              </div>
-            ))}
-          </div>
+          {/* A table, like every other admin list: name, status, sort order
+              and reach line up in columns instead of each row being a card.
+              On a phone the sort/reach columns fold under the name and the
+              three actions collapse into one labelled sheet. */}
+          <Table>
+            <TableHeader>
+              <TableRow>
+                <TableHead className="px-4 py-3" aria-sort={sort.ariaSort("name")}><SortHeader {...sort.headerProps("name")}>{tr("Name")}</SortHeader></TableHead>
+                <TableHead className="px-4 py-3" aria-sort={sort.ariaSort("status")}><SortHeader {...sort.headerProps("status")}>{tr("Status")}</SortHeader></TableHead>
+                <TableHead className="hidden px-4 py-3 text-right md:table-cell" aria-sort={sort.ariaSort("sort")}><SortHeader {...sort.headerProps("sort")} align="right">{tr("Sort order")}</SortHeader></TableHead>
+                <TableHead className="hidden px-4 py-3 text-right md:table-cell" aria-sort={sort.ariaSort("subs")}><SortHeader {...sort.headerProps("subs")} align="right">{tr("Active subscriptions")}</SortHeader></TableHead>
+                <TableHead className="px-4 py-3 text-right"><span className="sr-only md:not-sr-only">{tr("Actions")}</span></TableHead>
+              </TableRow>
+            </TableHeader>
+            <TableBody>
+              {sort.sorted.map((r) => (
+                <TableRow key={r.id}>
+                  <TableCell className="px-4 py-3">
+                    <div className="flex items-center gap-3">
+                      <div className="hidden h-9 w-9 shrink-0 items-center justify-center rounded-radius-md bg-muted sm:flex">
+                        <MapPin className="h-4 w-4 text-muted-foreground" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-semibold text-foreground">{r.name}</p>
+                        <p className="text-xs text-muted-foreground md:hidden">
+                          {(counts[r.name] ?? 0) !== 1
+                            ? trx("Sort #{sort_order} · {value} active subscriptions", { sort_order: r.sort_order, value: counts[r.name] ?? 0 })
+                            : trx("Sort #{sort_order} · {value} active subscription", { sort_order: r.sort_order, value: counts[r.name] ?? 0 })}
+                        </p>
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell className="px-4 py-3"><StatusPill status={r.is_active ? "active" : "inactive"} /></TableCell>
+                  <TableCell className="hidden px-4 py-3 text-right tabular-nums text-muted-foreground md:table-cell">#{r.sort_order}</TableCell>
+                  <TableCell className="hidden px-4 py-3 text-right tabular-nums md:table-cell">{counts[r.name] ?? 0}</TableCell>
+                  <TableCell className="px-2 py-2 text-right md:px-4">
+                    <div className="hidden justify-end gap-1 md:flex">
+                      <Button size="sm" variant="ghost" disabled={toggleMutation.isPending} onClick={() => toggleActive(r)}
+                        aria-label={`${r.is_active ? "Hide" : "Enable"} ${r.name}`}>
+                        {r.is_active ? <EyeOff /> : <Eye />}
+                        {r.is_active ? tr("Hide") : tr("Enable")}
+                      </Button>
+                      <Button size="sm" variant="ghost" onClick={() => openEdit(r)} aria-label={tr("Edit {name}", { name: r.name })}>
+                        <Pencil />{" "}{tr("Edit")}</Button>
+                      <Button size="sm" variant="ghost" className="text-destructive hover:text-destructive" onClick={() => setDeleteTarget(r)}
+                        aria-label={tr("Delete {name}", { name: r.name })}>
+                        <Trash2 />{" "}{tr("Delete")}</Button>
+                    </div>
+                    <MobileActionSheet
+                      title={r.name}
+                      className="ml-auto h-11 w-11 md:hidden"
+                      actions={[
+                        { label: r.is_active ? tr("Hide") : tr("Enable"), icon: r.is_active ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />, onClick: () => toggleActive(r), disabled: toggleMutation.isPending },
+                        { label: tr("Edit"), icon: <Pencil className="h-4 w-4" />, onClick: () => openEdit(r) },
+                        { label: tr("Delete…"), icon: <Trash2 className="h-4 w-4" />, danger: true, onClick: () => setDeleteTarget(r) },
+                      ]}
+                    />
+                  </TableCell>
+                </TableRow>
+              ))}
+            </TableBody>
+          </Table>
         </AdminListShell>
 
         {/* Create / edit */}
