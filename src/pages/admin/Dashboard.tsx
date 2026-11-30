@@ -22,6 +22,7 @@ import { fetchUsersByIds, customerNameFrom } from "@/lib/admin/customerNames";
 import { formatUSD } from "@/lib/pricing";
 import { QueryError } from "@/components/patterns/QueryError";
 import { YdSectionHeading } from "@/components/yd/YdPrimitives";
+import { TabPills } from "@/components/admin/TabPills";
 import { PaymentMethodBadge, PaymentReference } from "@/components/admin/PaymentMethodBadge";
 import {
   AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
@@ -50,6 +51,7 @@ const serviceIndex = getServiceIndex;
 /** The service a sale counts under (Settings → Services), with its icon. */
 /** Rows the activity feed shows before "Show more". */
 const ACTIVITY_PREVIEW = 5;
+type ActivityTab = "awaiting" | "recent";
 
 function serviceView(r: { service: string; provider_id?: string | null }, index: ServiceIndex) {
   const key = serviceOfSale(r, index);
@@ -287,6 +289,10 @@ const AdminDashboard = () => {
   });
 
   const [showAllActivity, setShowAllActivity] = useState(false);
+  // Null until the admin picks one: then the queue leads whenever it has
+  // rows, and the feed shows once it empties (the tab disappears with it).
+  const [activityTab, setActivityTab] = useState<ActivityTab | null>(null);
+  const tab: ActivityTab = activityTab === "recent" || pendingQueue.length === 0 ? "recent" : "awaiting";
 
   const allRows = stats?.rows ?? [];
   const pf = periodFigures(allRows, period);
@@ -361,52 +367,142 @@ const AdminDashboard = () => {
         />
       </div>
 
-      {/* The top daily workflow: approve inline rather than navigate into a
-          list, find the row, open a menu. Hidden entirely on a quiet day. */}
-      {pendingQueue.length > 0 && (
-        <section className="mt-8">
-          <YdSectionHeading
-            title={(stats?.pending ?? 0) > pendingQueue.length
-              ? tr("Awaiting payment · latest {length} of {pending}", { length: pendingQueue.length, pending: stats?.pending })
-              : tr("Awaiting payment")}
-            count={(stats?.pending ?? 0) > pendingQueue.length ? undefined : pendingQueue.length}
+      {/* What happened and what is waiting, as one block with two tabs —
+          the same TabPills track as the period picker above. "Awaiting
+          payment" leads, because approving inline is the top daily workflow;
+          on a quiet day it is simply not offered and the feed shows instead.
+
+          Both tabs are one card of dense rows (the History list's pattern):
+          the earlier stacked 64px tiles pushed half a screen of the same
+          shape below the fold. An unpaid sale in the feed carries the accent
+          on its amount, the same signal the metric tile above uses. */}
+      <section className="mt-8">
+        <div className="mb-3 flex items-center justify-between gap-3">
+          <TabPills<ActivityTab>
+            tabs={[
+              ...(pendingQueue.length > 0
+                ? [{ value: "awaiting" as const, label: tr("Awaiting payment"), badge: stats?.pending ?? pendingQueue.length }]
+                : []),
+              { value: "recent" as const, label: tr("Recent activity") },
+            ]}
+            value={tab}
+            onChange={setActivityTab}
           />
-          <div className="space-y-2">
-            {pendingQueue.map((row) => {
-              const Icon = row.ServiceIcon;
-              return (
-                <div
-                  key={`${row.service}-${row.id}`}
-                  className="flex items-center gap-3 rounded-radius-md bg-card p-4"
-                >
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] bg-muted">
-                    <Icon className="h-4 w-4 text-muted-foreground" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="truncate text-title font-semibold text-foreground">
-                      {row.userLabel} · {row.serviceLabel}
-                    </p>
-                    <p className="mt-0.5 text-meta text-muted-foreground">
-                      {format(new Date(row.createdAt), "MMM d, yyyy · h:mm a", { locale: dfLocale })}
-                    </p>
-                  </div>
-                  <span className="shrink-0 text-title font-semibold tabular-nums text-primary">
-                    {formatUSD(row.amountCents)}
-                  </span>
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    className="ml-2 shrink-0 gap-1.5 font-semibold"
-                    disabled={approve.isPending}
-                    onClick={() => setApproving(row)}
+          {tab === "recent" && recentActivity.length > 0 && (
+            <Link
+              to={adminRoutes.superAdminMarketplaceSubscriptions}
+              className="shrink-0 text-meta font-medium text-muted-foreground transition-colors hover:text-foreground"
+            >{tr("View all")}</Link>
+          )}
+        </div>
+        {tab === "awaiting" ? (
+          <>
+            <ul className="divide-y divide-border/60 overflow-hidden rounded-radius-md bg-card">
+              {pendingQueue.map((row) => {
+                const Icon = row.ServiceIcon;
+                const d = new Date(row.createdAt);
+                return (
+                  <li
+                    key={`${row.service}-${row.id}`}
+                    className="flex items-center gap-3 px-4 py-2.5"
                   >
-                    <CheckCircle2 className="h-3.5 w-3.5" />{tr("Approve")}</Button>
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      )}
+                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-muted">
+                      <Icon className="h-4 w-4 text-muted-foreground" />
+                    </span>
+                    <div className="min-w-0 flex-1">
+                      <p className="truncate text-sm font-semibold leading-5 text-foreground">
+                        {row.userLabel} — {row.serviceLabel}
+                      </p>
+                      <p className="text-meta leading-4 text-muted-foreground">
+                        {format(d, d.getFullYear() === new Date().getFullYear() ? "MMM d · h:mm a" : "MMM d, yyyy · h:mm a", { locale: dfLocale })}
+                      </p>
+                    </div>
+                    <span className="shrink-0 text-sm font-semibold tabular-nums text-primary">
+                      {formatUSD(row.amountCents)}
+                    </span>
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      className="h-8 shrink-0 gap-1.5 px-2.5 text-xs font-semibold sm:px-3"
+                      disabled={approve.isPending}
+                      onClick={() => setApproving(row)}
+                      aria-label={tr("Approve")}
+                    >
+                      <CheckCircle2 className="h-3.5 w-3.5" />
+                      <span className="hidden sm:inline">{tr("Approve")}</span>
+                    </Button>
+                  </li>
+                );
+              })}
+            </ul>
+            {(stats?.pending ?? 0) > pendingQueue.length && (
+              <p className="mt-2 text-center text-meta text-muted-foreground">
+                {tr("Awaiting payment · latest {length} of {pending}", { length: pendingQueue.length, pending: stats?.pending })}
+              </p>
+            )}
+          </>
+        ) : (
+          <>
+            {activityError ? (
+              /* A quiet day and a failed request are not the same news. */
+              <QueryError
+                title={tr("Couldn't load recent activity")}
+                error={activityErrorObj}
+                onRetry={() => void refetchActivity()}
+              />
+            ) : recentActivity.length === 0 ? (
+              <div className="rounded-radius-md bg-card p-8 text-center">
+                <p className="text-title font-semibold text-foreground">{tr("No activity yet")}</p>
+                <p className="mt-1 text-meta text-muted-foreground">{tr("Sales across every service appear here as they happen.")}</p>
+              </div>
+            ) : (
+              <>
+                <ul className="divide-y divide-border/60 overflow-hidden rounded-radius-md bg-card">
+                  {(showAllActivity ? recentActivity : recentActivity.slice(0, ACTIVITY_PREVIEW)).map((a: any) => {
+                    const Icon = a.Icon;
+                    const d = new Date(a.date);
+                    return (
+                      <li key={a.id}>
+                        <Link
+                          to={a.href}
+                          className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted/40"
+                        >
+                          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-muted">
+                            <Icon className="h-4 w-4 text-muted-foreground" />
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <p className="truncate text-sm font-semibold leading-5 text-foreground">{a.label}</p>
+                            <p className="text-meta leading-4 text-muted-foreground">
+                              {format(d, d.getFullYear() === new Date().getFullYear() ? "MMM d · h:mm a" : "MMM d, yyyy · h:mm a", { locale: dfLocale })}
+                            </p>
+                          </div>
+                          <span
+                            className={cn(
+                              "shrink-0 text-sm font-semibold tabular-nums",
+                              a.tone === "pending" ? "text-primary" : "text-foreground",
+                            )}
+                          >
+                            {a.detail}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+                {recentActivity.length > ACTIVITY_PREVIEW && (
+                  <button
+                    type="button"
+                    onClick={() => setShowAllActivity((v) => !v)}
+                    className="mt-2 w-full rounded-radius-md py-2 text-meta font-medium text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground"
+                  >
+                    {showAllActivity ? tr("Show less") : tr("Show {value} more", { value: recentActivity.length - ACTIVITY_PREVIEW })}
+                  </button>
+                )}
+              </>
+            )}
+          </>
+        )}
+      </section>
 
       <AlertDialog open={!!approving} onOpenChange={(o) => !o && setApproving(null)}>
         <AlertDialogContent>
@@ -476,86 +572,6 @@ const AdminDashboard = () => {
             );
           })}
         </div>
-      </section>
-
-      {/* Subscription-level, so a recurring purchase is one row and not five.
-          An unpaid sale carries the accent on its amount — the same signal the
-          metric tile above uses, so the two read as one idea.
-
-          A feed, not a set of cards: it was eight 64px tiles stacked with gaps,
-          which pushed half a screen of the same shape below the fold. Now it is
-          one card of dense rows (the History list's pattern), the first few
-          shown and the rest a tap away — "View all" opens every sale. */}
-      <section className="mt-8">
-        <YdSectionHeading
-          title={tr("Recent activity")}
-          count={recentActivity.length}
-          action={
-            recentActivity.length > 0 ? (
-              <Link
-                to={adminRoutes.superAdminMarketplaceSubscriptions}
-                className="shrink-0 text-meta font-medium text-muted-foreground transition-colors hover:text-foreground"
-              >{tr("View all")}</Link>
-            ) : undefined
-          }
-        />
-        {activityError ? (
-          /* A quiet day and a failed request are not the same news. */
-          <QueryError
-            title={tr("Couldn't load recent activity")}
-            error={activityErrorObj}
-            onRetry={() => void refetchActivity()}
-          />
-        ) : recentActivity.length === 0 ? (
-          <div className="rounded-radius-md bg-card p-8 text-center">
-            <p className="text-title font-semibold text-foreground">{tr("No activity yet")}</p>
-            <p className="mt-1 text-meta text-muted-foreground">{tr("Sales across every service appear here as they happen.")}</p>
-          </div>
-        ) : (
-          <>
-            <ul className="divide-y divide-border/60 overflow-hidden rounded-radius-md bg-card">
-              {(showAllActivity ? recentActivity : recentActivity.slice(0, ACTIVITY_PREVIEW)).map((a: any) => {
-                const Icon = a.Icon;
-                const d = new Date(a.date);
-                return (
-                  <li key={a.id}>
-                    <Link
-                      to={a.href}
-                      className="flex items-center gap-3 px-4 py-2.5 transition-colors hover:bg-muted/40"
-                    >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] bg-muted">
-                        <Icon className="h-4 w-4 text-muted-foreground" />
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="truncate text-sm font-semibold leading-5 text-foreground">{a.label}</p>
-                        <p className="text-meta leading-4 text-muted-foreground">
-                          {format(d, d.getFullYear() === new Date().getFullYear() ? "MMM d · h:mm a" : "MMM d, yyyy · h:mm a", { locale: dfLocale })}
-                        </p>
-                      </div>
-                      <span
-                        className={cn(
-                          "shrink-0 text-sm font-semibold tabular-nums",
-                          a.tone === "pending" ? "text-primary" : "text-foreground",
-                        )}
-                      >
-                        {a.detail}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-            {recentActivity.length > ACTIVITY_PREVIEW && (
-              <button
-                type="button"
-                onClick={() => setShowAllActivity((v) => !v)}
-                className="mt-2 w-full rounded-radius-md py-2 text-meta font-medium text-muted-foreground transition-colors hover:bg-muted/40 hover:text-foreground"
-              >
-                {showAllActivity ? tr("Show less") : tr("Show {value} more", { value: recentActivity.length - ACTIVITY_PREVIEW })}
-              </button>
-            )}
-          </>
-        )}
       </section>
     </SuperAdminLayout>
   );
