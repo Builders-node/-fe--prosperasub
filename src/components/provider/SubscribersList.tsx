@@ -30,7 +30,17 @@ import { Label } from "@/components/ui/label";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { tr, trx } from "@/lib/tr";
+import { tr, trx, dfLocale } from "@/lib/tr";
+import { TabPills } from "@/components/admin/TabPills";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { format } from "date-fns";
+import type { DateRange } from "react-day-picker";
+import { CalendarIcon } from "lucide-react";
+import {
+  STATUS_FILTERS, PERIOD_FILTERS, statusBucket, periodBounds, overlapsPeriod,
+  type StatusFilter, type PeriodFilter,
+} from "@/components/provider/subscriberFilters";
 
 /**
  * Who is subscribed to this business.
@@ -55,6 +65,10 @@ export function SubscribersList({ providerId, legacyId, sourceKey }: {
   const qc = useQueryClient();
   const { userData } = useAuth();
   const [q, setQ] = useState("");
+  const [statusF, setStatusF] = useState<StatusFilter>("all");
+  const [periodF, setPeriodF] = useState<PeriodFilter>("all");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
   const [deliveryFor, setDeliveryFor] = useState<SubscriberRow | null>(null);
   const [datesFor, setDatesFor] = useState<SubscriberRow | null>(null);
   const [cancelFor, setCancelFor] = useState<SubscriberRow | null>(null);
@@ -68,13 +82,40 @@ export function SubscribersList({ providerId, legacyId, sourceKey }: {
     queryFn: () => shape.fetch({ providerId, legacyId: legacyId ?? providerId, sourceKey }),
   });
 
+  /**
+   * Status and period first, search on top. The list grew past forty rows of
+   * one business and read as a wall: nobody could tell who had paid this month
+   * and who had not. The period keeps a subscription whose dates touch it at
+   * all — a week that started on the 28th belongs to both months.
+   */
+  const today = todayHN();
+  const bounds = useMemo(() => periodBounds(periodF, today, from, to), [periodF, today, from, to]);
+  const inPeriod = useMemo(() => rows.filter((r) => overlapsPeriod(r, bounds)), [rows, bounds]);
+  const statusCounts = useMemo(() => {
+    const c: Record<StatusFilter, number> = { all: inPeriod.length, active: 0, awaiting: 0, paused: 0, expired: 0, cancelled: 0 };
+    for (const r of inPeriod) { const b = statusBucket(r, today); if (b) c[b] += 1; }
+    return c;
+  }, [inPeriod, today]);
+
   const filtered = useMemo(() => {
     const needle = q.trim().toLowerCase();
-    if (!needle) return rows;
-    return rows.filter((r) =>
-      [r.customerName, r.customerEmail, r.plan].some((v) => (v ?? "").toLowerCase().includes(needle)),
+    return inPeriod.filter((r) =>
+      (statusF === "all" || statusBucket(r, today) === statusF) &&
+      (!needle || [r.customerName, r.customerEmail, r.plan, r.phone].some((v) => (v ?? "").toLowerCase().includes(needle))),
     );
-  }, [rows, q]);
+  }, [inPeriod, q, statusF, today]);
+
+  const filtering = statusF !== "all" || periodF !== "all";
+  const clearFilters = () => { setStatusF("all"); setPeriodF("all"); setFrom(""); setTo(""); setQ(""); };
+  /** What the filtered rows add up to — paid in, and still owed. */
+  const money = useMemo(() => {
+    let paid = 0; let owed = 0;
+    for (const r of filtered) {
+      if (/^cancel/.test(r.status.toLowerCase())) continue;
+      if (isPendingPayment({ payment_status: r.paymentStatus })) owed += r.amountCents; else paid += r.amountCents;
+    }
+    return { paid, owed };
+  }, [filtered]);
 
   /**
    * A cleaning subscription that is paid and running with not one visit on the
@@ -114,20 +155,25 @@ export function SubscribersList({ providerId, legacyId, sourceKey }: {
     const running: SubscriberRow[] = [];
     const ending: SubscriberRow[] = [];
     const past: SubscriberRow[] = [];
+    const unpaid: SubscriberRow[] = [];
     for (const r of filtered) {
+      // Money still owed is something to act on, not history: an unpaid
+      // order used to sit under "Past" next to the ones that ran their course.
+      if (statusBucket(r, today) === "awaiting") { unpaid.push(r); continue; }
       if (r.status !== "active") { past.push(r); continue; }
       if (needsTime(r)) { waiting.push(r); continue; }
       const end = (r.end ?? "").slice(0, 10);
       (end && end <= soon ? ending : running).push(r);
     }
     return [
+      { key: "unpaid", label: tr("Awaiting payment"), rows: unpaid },
       { key: "waiting", label: tr("Needs a visit scheduled"), rows: waiting },
       { key: "ending", label: tr("Ending within a week"), rows: ending },
       { key: "active", label: tr("Active"), rows: running },
       { key: "past", label: tr("Past"), rows: past },
     ].filter((g) => g.rows.length);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [filtered, withVisits]);
+  }, [filtered, withVisits, today]);
 
   const approve = async (row: SubscriberRow) => {
     try {
@@ -221,7 +267,9 @@ export function SubscribersList({ providerId, legacyId, sourceKey }: {
     <div className="space-y-1">
       <WorkspaceSection
         title={tr("Subscribers")}
-        subtitle={tr("{length} in total · {length2} active", { length: rows.length, length2: rows.filter((r) => r.status === "active").length })}
+        subtitle={filtering || q.trim()
+          ? tr("{shown} of {total} · {paid} paid · {owed} awaiting payment", { shown: filtered.length, total: rows.length, paid: formatUSD(money.paid), owed: formatUSD(money.owed) })
+          : tr("{length} in total · {length2} active", { length: rows.length, length2: rows.filter((r) => r.status === "active").length })}
         action={
           <div className="flex shrink-0 items-center gap-2">
           {rows.some((r) => r.status === "active") && (
@@ -241,7 +289,57 @@ export function SubscribersList({ providerId, legacyId, sourceKey }: {
           </div>
           </div>
         }
-      />
+        bodyClassName="mt-3 space-y-2"
+      >
+        {rows.length > 0 && (
+          <>
+            <TabPills<StatusFilter>
+              value={statusF}
+              onChange={setStatusF}
+              tabs={STATUS_FILTERS
+                .filter((k) => k === "all" || k === statusF || statusCounts[k] > 0)
+                .map((k) => ({ value: k, label: `${statusFilterLabel(k)} · ${statusCounts[k]}` }))}
+            />
+            <div className="flex flex-wrap items-center gap-2">
+              <TabPills<PeriodFilter>
+                value={periodF}
+                onChange={setPeriodF}
+                tabs={PERIOD_FILTERS.map((k) => ({ value: k, label: periodFilterLabel(k) }))}
+              />
+              {periodF === "custom" && (
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <Button size="sm" variant="secondary" className="gap-2 font-normal">
+                      <CalendarIcon className="h-4 w-4" />
+                      {from || to ? (
+                        <span className="tabular-nums">
+                          {from ? formatDateHN(from) : tr("Start")} – {to ? formatDateHN(to) : tr("Today")}
+                        </span>
+                      ) : tr("Pick dates")}
+                    </Button>
+                  </PopoverTrigger>
+                  <PopoverContent align="start" className="w-auto p-0">
+                    <Calendar
+                      mode="range" numberOfMonths={2} weekStartsOn={1} locale={dfLocale}
+                      defaultMonth={from ? new Date(`${from}T00:00:00`) : undefined}
+                      selected={{ from: from ? new Date(`${from}T00:00:00`) : undefined, to: to ? new Date(`${to}T00:00:00`) : undefined }}
+                      onSelect={(r: DateRange | undefined) => {
+                        setFrom(r?.from ? format(r.from, "yyyy-MM-dd") : "");
+                        setTo(r?.to ? format(r.to, "yyyy-MM-dd") : "");
+                      }}
+                    />
+                  </PopoverContent>
+                </Popover>
+              )}
+              {periodF !== "all" && periodF !== "custom" && bounds && (
+                <span className="text-[13px] tabular-nums text-muted-foreground">
+                  {formatDateHN(bounds.from)} – {formatDateHN(bounds.to)}
+                </span>
+              )}
+            </div>
+          </>
+        )}
+      </WorkspaceSection>
 
       {filtered.length === 0 ? (
         rows.length === 0 ? (
@@ -254,9 +352,9 @@ export function SubscribersList({ providerId, legacyId, sourceKey }: {
           <YdEmptyState
             icon={Search}
             title={tr("Nobody matches that")}
-            subtitle={tr("Try a different name, email or plan.")}
+            subtitle={filtering ? tr("Try another status or period.") : tr("Try a different name, email or plan.")}
             action={
-              <Button variant="secondary" onClick={() => setQ("")}>{tr("Clear search")}</Button>
+              <Button variant="secondary" onClick={clearFilters}>{filtering ? tr("Clear filters") : tr("Clear search")}</Button>
             }
           />
         )
@@ -281,6 +379,8 @@ export function SubscribersList({ providerId, legacyId, sourceKey }: {
                   ? <span className="text-meta text-muted-foreground">{statusWord(r.status)}</span>
                   : g.key === "waiting"
                     ? <StatusPill status="pending_schedule" />
+                    : g.key === "unpaid"
+                    ? <StatusPill status="pending_payment" />
                     : <StatusPill status={r.status} />}
                 <SaleOriginBadge paymentReference={r.paymentReference ?? null} />
                 {isPendingPayment({ payment_status: r.paymentStatus }) && (
@@ -390,6 +490,26 @@ export function SubscribersList({ providerId, legacyId, sourceKey }: {
       />
     </div>
   );
+}
+
+function statusFilterLabel(k: StatusFilter): string {
+  switch (k) {
+    case "all": return tr("All");
+    case "active": return tr("Active");
+    case "awaiting": return tr("Awaiting payment");
+    case "paused": return tr("Paused");
+    case "expired": return tr("Expired");
+    case "cancelled": return tr("Cancelled");
+  }
+}
+
+function periodFilterLabel(k: PeriodFilter): string {
+  switch (k) {
+    case "all": return tr("All time");
+    case "month": return tr("This month");
+    case "last_month": return tr("Last month");
+    case "custom": return tr("Custom");
+  }
 }
 
 /** Why, and whether EverySub should refund — the customer is told either way. */
