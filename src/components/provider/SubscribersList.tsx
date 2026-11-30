@@ -36,7 +36,8 @@ import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { format } from "date-fns";
 import type { DateRange } from "react-day-picker";
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, ChevronDown } from "lucide-react";
+import { cn } from "@/lib/utils";
 import {
   STATUS_FILTERS, PERIOD_FILTERS, statusBucket, periodBounds, overlapsPeriod,
   type StatusFilter, type PeriodFilter,
@@ -54,6 +55,8 @@ import {
  * One list for all of them. What differs per service is where the rows are
  * and what its status column is called — a table below, not a screen.
  */
+
+const COLLAPSED_KEY = "subscribers-collapsed-groups";
 
 export function SubscribersList({ providerId, legacyId, sourceKey }: {
   /** Universal `providers.id` — where beach and universal rows hang. */
@@ -73,6 +76,20 @@ export function SubscribersList({ providerId, legacyId, sourceKey }: {
   const [datesFor, setDatesFor] = useState<SubscriberRow | null>(null);
   const [cancelFor, setCancelFor] = useState<SubscriberRow | null>(null);
   const [messaging, setMessaging] = useState(false);
+  /**
+   * Groups an admin folded away. Remembered on this device: a long "Awaiting
+   * payment" block that has been looked at once should stay out of the way
+   * on the next visit, not reopen every time.
+   */
+  const [collapsed, setCollapsed] = useState<Set<string>>(() => {
+    try { return new Set(JSON.parse(localStorage.getItem(COLLAPSED_KEY) ?? "[]") as string[]); } catch { return new Set(); }
+  });
+  const toggleGroup = (key: string) => setCollapsed((prev) => {
+    const next = new Set(prev);
+    if (next.has(key)) next.delete(key); else next.add(key);
+    try { localStorage.setItem(COLLAPSED_KEY, JSON.stringify([...next])); } catch { /* private mode */ }
+    return next;
+  });
   const KEY = ["provider-subscribers", providerId, legacyId ?? "", sourceKey] as const;
   const shape = subscriberSourceFor(sourceKey);
 
@@ -360,10 +377,20 @@ export function SubscribersList({ providerId, legacyId, sourceKey }: {
         )
       ) : (
         groups.flatMap((g) => [
-          <p key={g.key} className="px-1 pt-3 text-[14px] font-semibold uppercase tracking-wide text-muted-foreground">
-            {g.label} · {g.rows.length}
-          </p>,
-          ...g.rows.map((r) => {
+          <button
+            key={g.key}
+            type="button"
+            onClick={() => toggleGroup(g.key)}
+            aria-expanded={!collapsed.has(g.key)}
+            className="flex w-full items-center gap-1.5 rounded-radius-md px-1 pt-3 text-left text-[14px] font-semibold uppercase tracking-wide text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <span>{g.label} · {g.rows.length}</span>
+            <span className="ml-auto inline-flex items-center gap-1 normal-case tracking-normal">
+              {collapsed.has(g.key) ? tr("Show") : tr("Hide")}
+              <ChevronDown className={cn("h-4 w-4 transition-transform", collapsed.has(g.key) && "-rotate-90")} />
+            </span>
+          </button>,
+          ...(collapsed.has(g.key) ? [] : g.rows).map((r) => {
           const past = g.key === "past";
           return (
           <article key={r.id} className="flex items-center gap-3 rounded-radius-lg bg-card p-4 tracking-[-0.02em]">
