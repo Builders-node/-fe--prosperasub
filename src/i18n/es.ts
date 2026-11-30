@@ -4268,4 +4268,6 @@ export const ES: Record<string, string> = {
   "Learn to dive": "Aprende a bucear",
   "Treat yourself": "Date un gusto",
   "For families": "Para familias",
+  "{shown} of {total} · {paid} paid · {owed} awaiting payment": "{shown} de {total} · {paid} pagado · {owed} esperando pago",
+  "Try another status or period.": "Prueba otro estado o periodo.",
 };
