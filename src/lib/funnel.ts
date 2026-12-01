@@ -13,7 +13,7 @@ import { accountApi } from "@/integrations/supabase/client";
  * not worth a slower page.
  */
 
-export type FunnelStage = "provider_view" | "plan_view" | "checkout_start" | "payment_chosen";
+export type FunnelStage = "provider_view" | "plan_view" | "checkout_start" | "payment_chosen" | "site_view" | "whatsapp_click";
 
 const KEY = "prospera_funnel_session";
 const sent = new Set<string>();

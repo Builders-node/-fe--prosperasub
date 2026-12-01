@@ -1,4 +1,5 @@
 import { usePaymentMethods } from "@/hooks/usePaymentMethods";
+import { LempiraHint } from "@/components/payment/LempiraHint";
 import type { PaymentMethod } from "@/components/payment/PaymentMethodSelector";
 import { formatUSD } from "@/lib/pricing";
 import { tr } from "@/lib/tr";
@@ -18,13 +19,14 @@ import { tr } from "@/lib/tr";
  */
 
 /** The methods a plan checkout takes (PlanCheckout, new purchase). */
-const PLAN_CHECKOUT_METHODS: PaymentMethod[] = ["lightning", "onchain", "crypto_gateway", "paypal"];
+const PLAN_CHECKOUT_METHODS: PaymentMethod[] = ["lightning", "onchain", "crypto_gateway", "paypal", "bank_transfer"];
 
 const LABELS: Record<PaymentMethod, string> = {
   lightning: tr("Bitcoin"),
   onchain: tr("Bitcoin"),
   crypto_gateway: tr("USDT, USDC & other crypto"),
   paypal: tr("Card or PayPal"),
+  bank_transfer: tr("Bank transfer or Tigo Money"),
 };
 
 interface Props {
@@ -58,6 +60,9 @@ export function PaymentTermsNote({ priceCents, oneTime, pausable, className }: P
 
   return (
     <div className={className}>
+      <p className="mb-1 text-meta leading-4 text-muted-foreground">
+        {tr("Price in lempiras")}{" "}<LempiraHint cents={priceCents} className="text-foreground" />
+      </p>
       <p className="text-meta leading-4 text-muted-foreground">{tr("Pay with")}{" "}{parts.map((p, i) => (
           <span key={p.label}>
             {i > 0 && (i === parts.length - 1 ? tr(" or ") : ", ")}

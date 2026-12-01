@@ -1,4 +1,5 @@
 import { useServiceArchetypes } from "@/hooks/useServiceArchetypes";
+import { FoundingPartnerBadge } from "@/components/provider/FoundingPartnerBadge";
 import { useTrackFunnel } from "@/lib/funnel";
 import { DetailHeader } from "@/components/patterns/DetailHeader";
 import { cn } from "@/lib/utils";
@@ -675,6 +676,7 @@ const ProviderDetail = () => {
           <div className="mt-2 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="min-w-0 space-y-2">
               <h1 className="text-[26px] font-semibold leading-tight text-foreground md:text-[32px]">{p.name}</h1>
+              {(p as { founding_partner?: boolean }).founding_partner && <FoundingPartnerBadge />}
 
               {/* Rating · price · service — one line a customer scans. */}
               <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[15px] leading-[22px] text-muted-foreground">

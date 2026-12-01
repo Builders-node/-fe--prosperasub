@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { PushOptIn } from "@/components/push/PushOptIn";
 import { useSeo } from "@/hooks/useSeo";
 import { UpsellSection } from "@/components/patterns/UpsellSection";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -640,7 +641,9 @@ export default function Cart() {
             onCta={() => navigate("/my-subscriptions")}
             secondary={{ label: tr("Order more"), onClick: () => navigate("/discovery") }}
           />
-        ) : items.length === 0 ? (
+        ) : null}
+        {step === "success" && <PushOptIn className="mt-4" />}
+        {step === "success" ? null : items.length === 0 ? (
           // The one empty-state component, and neutral words — the cart takes
           // any service's plans now, so it must not send everyone to the
           // restaurant.

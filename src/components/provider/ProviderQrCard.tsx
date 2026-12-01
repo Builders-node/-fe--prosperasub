@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { QRCodeSVG } from "qrcode.react";
-import { ChevronDown, Copy, Download, MessageCircle, Printer, Share2 } from "lucide-react";
+import { ChevronDown, Copy, Download, LayoutTemplate, MessageCircle, Printer, Share2 } from "lucide-react";
+import { counterKitHtml, printHtml } from "@/lib/print/counterKit";
 import { useQuery } from "@tanstack/react-query";
 import { accountApi } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -126,6 +127,17 @@ export function ProviderQrCard({ name, publicHref, isPublic, clientCode, provide
     document.body.appendChild(frame);
   };
 
+  /** A5 stand (EN + ES) and a sheet of six stickers — see lib/print/counterKit. */
+  const printKit = () => {
+    const markup = svgMarkup();
+    if (!markup) return;
+    printHtml(counterKitHtml({
+      businessName: name,
+      qrSvg: markup,
+      footer: `everysub.net${clientCode ? ` · code ${clientCode}` : ""}`,
+    }));
+  };
+
   /**
    * One thing to do with the code, and one place for the rest.
    *
@@ -150,6 +162,7 @@ export function ProviderQrCard({ name, publicHref, isPublic, clientCode, provide
           </p>
           <div className="mt-3 flex flex-wrap items-center gap-2">
             <Button size="sm" onClick={print} className="gap-1.5"><Printer className="h-4 w-4" />{tr("Print")}</Button>
+            <Button size="sm" variant="secondary" onClick={printKit} className="gap-1.5"><LayoutTemplate className="h-4 w-4" />{tr("Counter kit")}</Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button size="sm" variant="secondary" className="gap-1.5">
