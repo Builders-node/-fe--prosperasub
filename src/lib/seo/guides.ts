@@ -456,6 +456,315 @@ export const GUIDES: Guide[] = [
       ],
     },
   },
+  {
+    slug: "paying-in-roatan",
+    services: ["food", "cleaning", "clubs", "healthcare", "entertainment", "pantry", "vehicles"],
+    updated: "2026-12-01",
+    en: {
+      title: "Paying in Roatán: dollars, lempiras, cards, Tigo Money and Bitcoin",
+      description: "How money works on Roatán: when to use US dollars or lempiras, cards and ATMs, local bank transfers and Tigo Money, and paying with Bitcoin.",
+      h1: "How to pay for things on Roatán",
+      intro: "Roatán runs on two currencies, and newcomers usually overpay for a few weeks before they work out which to use where. This guide covers cash, cards, local transfers and Bitcoin, so you can pay like someone who lives here.",
+      sections: [
+        { h: "Dollars or lempiras?", p: [
+          "The lempira (L, HNL) is the national currency of Honduras. US dollars are widely accepted on the island, especially in West End, West Bay and anywhere that serves visitors, but change usually comes back in lempiras and the rate a shop uses is its own.",
+          "If you are staying a while, keep some lempiras for taxis, small shops, markets and tips, and use dollars or a card for larger bills. Prices on EverySub are in dollars, with the approximate amount in lempiras shown beside them.",
+        ] },
+        { h: "Cards and ATMs", p: [
+          "Most restaurants, dive shops, supermarkets and hotels take cards, sometimes with a surcharge. Smaller places and beach stands are often cash only.",
+          "ATMs are in Coxen Hole, French Harbour, West End and the larger supermarkets. Most dispense lempiras and some also give dollars. Fees and limits vary by bank, so a few larger withdrawals cost less than many small ones.",
+        ] },
+        { h: "Local bank transfers and Tigo Money", p: [
+          "Residents pay many bills by transfer between Honduran banks or with Tigo Money, the mobile wallet many Hondurans use. A transfer usually takes minutes between accounts at the same bank and can take longer between banks.",
+          "Where a business accepts it, you send the amount, add the order code in the description, and the business confirms when the money arrives. Keep the receipt number until it does.",
+        ] },
+        { h: "Paying with Bitcoin", p: [
+          "Some businesses on the island accept Bitcoin, particularly around Próspera, where it is part of everyday life. Lightning payments settle in seconds and cost almost nothing, which makes them practical for small amounts.",
+        ] },
+        { h: "Paying by the month instead of by the visit", p: [
+          "If you buy the same thing every week, from coffee to cleaning or diving, a monthly plan costs less per visit and saves carrying cash. On EverySub you pay once, by card, PayPal, Bitcoin or, where offered, bank transfer or Tigo Money, and show the QR code in the app when you use it.",
+        ] },
+      ],
+    },
+    es: {
+      title: "Pagar en Roatán: dólares, lempiras, tarjetas, Tigo Money y Bitcoin",
+      description: "Cómo funciona el dinero en Roatán: cuándo usar dólares o lempiras, tarjetas y cajeros, transferencias locales y Tigo Money, y pagar con Bitcoin.",
+      h1: "Cómo pagar en Roatán",
+      intro: "En Roatán circulan dos monedas, y quien recién llega suele pagar de más unas semanas hasta entender cuál usar en cada lugar. Esta guía explica efectivo, tarjetas, transferencias locales y Bitcoin, para que pagues como alguien que vive aquí.",
+      sections: [
+        { h: "¿Dólares o lempiras?", p: [
+          "El lempira (L, HNL) es la moneda de Honduras. En la isla se aceptan mucho los dólares, sobre todo en West End, West Bay y donde hay turistas, pero el cambio casi siempre te lo dan en lempiras y cada negocio usa su propia tasa.",
+          "Si te quedas un tiempo, ten lempiras para taxis, pulperías, mercados y propinas, y usa dólares o tarjeta para cuentas grandes. En EverySub los precios están en dólares, con el monto aproximado en lempiras al lado.",
+        ] },
+        { h: "Tarjetas y cajeros", p: [
+          "La mayoría de restaurantes, centros de buceo, supermercados y hoteles aceptan tarjeta, a veces con recargo. Los lugares pequeños y los puestos de playa muchas veces solo aceptan efectivo.",
+          "Hay cajeros en Coxen Hole, French Harbour, West End y en los supermercados grandes. Casi todos dan lempiras y algunos también dólares. Las comisiones y límites cambian según el banco, así que pocos retiros grandes salen más baratos que muchos pequeños.",
+        ] },
+        { h: "Transferencias locales y Tigo Money", p: [
+          "Los residentes pagan muchas cuentas por transferencia entre bancos hondureños o con Tigo Money, la billetera móvil que usan muchos hondureños. Una transferencia suele tardar minutos dentro del mismo banco y puede tardar más entre bancos.",
+          "Si el negocio lo acepta, envías el monto, pones el código del pedido en la descripción y el negocio confirma cuando llega el dinero. Guarda el número de comprobante hasta entonces.",
+        ] },
+        { h: "Pagar con Bitcoin", p: [
+          "Algunos negocios de la isla aceptan Bitcoin, sobre todo alrededor de Próspera, donde es parte del día a día. Los pagos por Lightning llegan en segundos y casi no cuestan nada, así que sirven para montos pequeños.",
+        ] },
+        { h: "Pagar por mes en vez de por visita", p: [
+          "Si compras lo mismo cada semana, desde café hasta limpieza o buceo, un plan mensual cuesta menos por visita y te ahorra cargar efectivo. En EverySub pagas una vez, con tarjeta, PayPal, Bitcoin o, donde se ofrece, transferencia o Tigo Money, y muestras el código QR de la app al usarlo.",
+        ] },
+      ],
+    },
+  },
+  {
+    slug: "beach-clubs-roatan",
+    services: ["clubs"],
+    updated: "2026-12-01",
+    en: {
+      title: "Beach clubs and pool passes in Roatán: day passes and memberships",
+      description: "How beach clubs and pool passes work on Roatán: what a day pass includes, when a resident membership pays off, and what to ask before you buy.",
+      h1: "Beach clubs and pool passes on Roatán",
+      intro: "A beach club turns a day at the beach into something easy: a lounger, shade, a pool, showers, food and a bathroom you are happy to use. Visitors buy a day pass; people who live here often take a membership. Here is how to choose.",
+      sections: [
+        { h: "What a day pass usually includes", p: [
+          "Most day passes include loungers or a palapa, use of the pool and showers, and Wi-Fi. Many include a food and drink credit, so part of the price comes back as lunch. Towels, kayaks or snorkel gear are sometimes included and sometimes extra.",
+        ] },
+        { h: "When a membership pays off", p: [
+          "If you go more than two or three times a month, a resident membership usually costs less than separate day passes. Some clubs add guest passes, discounts on food or access to courts and a gym. Each plan lists exactly what it includes.",
+        ] },
+        { h: "Cruise days and quiet days", p: [
+          "On days with several ships in port, the most popular beaches fill up by late morning. Members and residents often go early, or on days without ships.",
+        ] },
+        { h: "What to ask before you buy", p: [
+          "Ask whether the pass is per person or per family, whether children are included, which days it works, and whether you can bring guests. With a plan on EverySub you show the QR code in the app at the entrance.",
+        ] },
+      ],
+    },
+    es: {
+      title: "Beach clubs y pases de piscina en Roatán: pases de día y membresías",
+      description: "Cómo funcionan los beach clubs y los pases de piscina en Roatán: qué incluye un pase de día, cuándo conviene una membresía de residente y qué preguntar.",
+      h1: "Beach clubs y pases de piscina en Roatán",
+      intro: "Un beach club vuelve fácil un día de playa: camastro, sombra, piscina, duchas, comida y un baño limpio. Los visitantes compran un pase de día; quienes viven aquí muchas veces toman una membresía. Así se elige.",
+      sections: [
+        { h: "Qué suele incluir un pase de día", p: [
+          "La mayoría incluye camastros o palapa, piscina, duchas y Wi-Fi. Muchos incluyen un crédito de comida y bebida, así que parte del precio vuelve como almuerzo. Toallas, kayaks o equipo de snorkel a veces están incluidos y a veces se pagan aparte.",
+        ] },
+        { h: "Cuándo conviene una membresía", p: [
+          "Si vas más de dos o tres veces al mes, una membresía de residente suele costar menos que pagar pases sueltos. Algunos clubes agregan pases para invitados, descuentos en comida o acceso a canchas y gimnasio. Cada plan dice exactamente qué incluye.",
+        ] },
+        { h: "Días de crucero y días tranquilos", p: [
+          "Los días con varios barcos en puerto, las playas más conocidas se llenan a media mañana. Los miembros y residentes suelen ir temprano o en días sin barcos.",
+        ] },
+        { h: "Qué preguntar antes de comprar", p: [
+          "Pregunta si el pase es por persona o por familia, si incluye niños, qué días funciona y si puedes llevar invitados. Con un plan de EverySub muestras el código QR de la app en la entrada.",
+        ] },
+      ],
+    },
+  },
+  {
+    slug: "coffee-roatan",
+    services: ["pantry"],
+    updated: "2026-12-01",
+    en: {
+      title: "Coffee in Roatán: cafés, local beans and coffee subscriptions",
+      description: "Where Roatán's coffee comes from, how to buy Honduran beans on the island, and how a café coffee club or a bean delivery saves you money.",
+      h1: "Coffee on Roatán",
+      intro: "Honduras is one of the largest coffee producers in the Americas, and you can taste it on the island: cafés serve Honduran beans, and some roast their own. If coffee is part of your day, here is how to get good coffee without paying full price every morning.",
+      sections: [
+        { h: "Honduran coffee", p: [
+          "Most coffee in Honduras grows in the mountains of the mainland, in regions such as Marcala, Copán and Santa Bárbara. On Roatán you will find it brewed in cafés and sold as whole beans or ground for home.",
+        ] },
+        { h: "Café coffee clubs", p: [
+          "Some cafés sell a monthly coffee club: a set number of coffees paid once, at less than the price of buying them one at a time. You show the QR code in the app at the counter and the café counts the visit.",
+        ] },
+        { h: "Beans delivered at home", p: [
+          "If you brew at home, a weekly or monthly bean delivery keeps you stocked with fresh coffee. Ask the roaster whether they grind for your method, from espresso to French press.",
+        ] },
+      ],
+    },
+    es: {
+      title: "Café en Roatán: cafeterías, granos locales y suscripciones",
+      description: "De dónde viene el café de Roatán, cómo comprar grano hondureño en la isla y cómo un club de café o una entrega de granos te ahorra dinero.",
+      h1: "El café en Roatán",
+      intro: "Honduras es uno de los mayores productores de café de América, y se nota en la isla: las cafeterías sirven grano hondureño y algunas tuestan el suyo. Si el café es parte de tu día, así consigues buen café sin pagar precio completo cada mañana.",
+      sections: [
+        { h: "El café hondureño", p: [
+          "Casi todo el café de Honduras crece en las montañas de tierra firme, en zonas como Marcala, Copán y Santa Bárbara. En Roatán lo encuentras preparado en cafeterías y en grano o molido para casa.",
+        ] },
+        { h: "Clubes de café", p: [
+          "Algunas cafeterías venden un club mensual: cierta cantidad de cafés pagados una vez, por menos de lo que cuestan sueltos. Muestras el código QR de la app en la caja y la cafetería cuenta la visita.",
+        ] },
+        { h: "Granos a domicilio", p: [
+          "Si preparas café en casa, una entrega semanal o mensual de granos te mantiene con café fresco. Pregunta al tostador si muele para tu método, de espresso a prensa francesa.",
+        ] },
+      ],
+    },
+  },
+  {
+    slug: "massage-and-wellness-roatan",
+    services: ["entertainment", "healthcare"],
+    updated: "2026-12-01",
+    en: {
+      title: "Massage, spa and wellness in Roatán: sessions and packages",
+      description: "Booking a massage or spa on Roatán: types of massage, single sessions versus packages, and how residents keep a regular wellness routine on the island.",
+      h1: "Massage, spa and wellness on Roatán",
+      intro: "Sun, salt water, diving and long flights all end in the same place: a massage. Roatán has spas in resorts and small studios in the villages. Visitors book one session; residents usually buy a package and keep a routine.",
+      sections: [
+        { h: "What you can book", p: [
+          "Relaxing and deep tissue massages are the most common, and many studios also offer sports massage after diving or training, hot stones, facials and treatments for sunburnt skin. Each studio lists what it offers and for how long.",
+        ] },
+        { h: "One session or a package", p: [
+          "If you want a massage more than once a month, a package of sessions costs less per visit than paying each time. Packages also make it easier to book a regular slot.",
+        ] },
+        { h: "Booking and showing up", p: [
+          "After buying a plan on EverySub you book the time in the studio's calendar and show the QR code in the app when you arrive. Arrive a few minutes early, and tell the therapist about injuries or recent dives.",
+        ] },
+      ],
+    },
+    es: {
+      title: "Masajes, spa y bienestar en Roatán: sesiones y paquetes",
+      description: "Reservar un masaje o spa en Roatán: tipos de masaje, sesión suelta o paquete, y cómo los residentes mantienen una rutina de bienestar en la isla.",
+      h1: "Masajes, spa y bienestar en Roatán",
+      intro: "El sol, el mar, el buceo y los vuelos largos terminan en lo mismo: un masaje. Roatán tiene spas en los hoteles y estudios pequeños en los pueblos. Los visitantes reservan una sesión; los residentes suelen comprar un paquete y mantener una rutina.",
+      sections: [
+        { h: "Qué puedes reservar", p: [
+          "Los más comunes son el masaje relajante y el de tejido profundo, y muchos estudios ofrecen masaje deportivo después de bucear o entrenar, piedras calientes, faciales y tratamientos para la piel quemada por el sol. Cada estudio indica qué ofrece y cuánto dura.",
+        ] },
+        { h: "Una sesión o un paquete", p: [
+          "Si quieres un masaje más de una vez al mes, un paquete de sesiones cuesta menos por visita que pagar cada vez. También facilita reservar un horario fijo.",
+        ] },
+        { h: "Reservar y llegar", p: [
+          "Después de comprar un plan en EverySub reservas la hora en el calendario del estudio y muestras el código QR de la app al llegar. Llega unos minutos antes y cuéntale al terapeuta si tienes lesiones o buceaste hace poco.",
+        ] },
+      ],
+    },
+  },
+  {
+    slug: "gyms-and-fitness-roatan",
+    services: ["clubs"],
+    updated: "2026-12-01",
+    en: {
+      title: "Gyms and fitness in Roatán: memberships, classes and trainers",
+      description: "Staying fit on Roatán: gyms, yoga and group classes, personal trainers, and how monthly memberships and family plans work on the island.",
+      h1: "Gyms and fitness on Roatán",
+      intro: "Living on an island does not mean giving up training. Roatán has gyms, yoga, group classes and personal trainers, mostly around West End, West Bay, Sandy Bay, Coxen Hole and French Harbour. Here is how people who live here keep a routine.",
+      sections: [
+        { h: "Memberships", p: [
+          "Most gyms sell a monthly membership, and some offer plans for couples, families or teams, which cost less per person. If you are staying for a few weeks, ask whether a shorter pass is available.",
+        ] },
+        { h: "Personal training", p: [
+          "Trainers usually sell sessions in packs of four or more. A pack helps you keep a schedule, and the price per session is lower than booking one at a time.",
+        ] },
+        { h: "Training in the heat", p: [
+          "Early mornings and evenings are cooler, and gyms are busier then. Drink more water than you would at home and give yourself a week to adjust to the humidity.",
+        ] },
+      ],
+    },
+    es: {
+      title: "Gimnasios y fitness en Roatán: membresías, clases y entrenadores",
+      description: "Mantenerse en forma en Roatán: gimnasios, yoga y clases grupales, entrenadores personales, y cómo funcionan las membresías mensuales y planes familiares.",
+      h1: "Gimnasios y fitness en Roatán",
+      intro: "Vivir en una isla no significa dejar de entrenar. Roatán tiene gimnasios, yoga, clases grupales y entrenadores personales, sobre todo en West End, West Bay, Sandy Bay, Coxen Hole y French Harbour. Así mantienen la rutina quienes viven aquí.",
+      sections: [
+        { h: "Membresías", p: [
+          "La mayoría de gimnasios vende membresía mensual, y algunos tienen planes para parejas, familias o equipos que salen más baratos por persona. Si te quedas unas semanas, pregunta si hay un pase más corto.",
+        ] },
+        { h: "Entrenamiento personal", p: [
+          "Los entrenadores suelen vender sesiones en paquetes de cuatro o más. Un paquete te ayuda a mantener el horario y el precio por sesión es menor que reservando una por una.",
+        ] },
+        { h: "Entrenar con calor", p: [
+          "Temprano en la mañana y en la noche hace menos calor, y por eso los gimnasios tienen más gente a esas horas. Toma más agua que en casa y date una semana para acostumbrarte a la humedad.",
+        ] },
+      ],
+    },
+  },
+  {
+    slug: "groceries-and-delivery-roatan",
+    services: ["pantry", "food"],
+    updated: "2026-12-01",
+    en: {
+      title: "Groceries and delivery in Roatán: water, produce, drinks and essentials",
+      description: "How to stock a home on Roatán: supermarkets, drinking water delivery, local fruit and produce, honey, coffee and drinks delivered on a schedule.",
+      h1: "Groceries and deliveries on Roatán",
+      intro: "Most things on Roatán arrive by boat, so the shops you use and when you go matter more than at home. Residents mix a supermarket run with a few regular deliveries so the basics never run out.",
+      sections: [
+        { h: "Supermarkets", p: [
+          "The larger supermarkets are in Coxen Hole and French Harbour, with smaller shops in West End and the villages. Imported products cost more and sometimes run out until the next boat, so stock up on what you rely on.",
+        ] },
+        { h: "Drinking water", p: [
+          "Most residents do not drink tap water. Five-gallon jugs of purified water are delivered to the door, and a weekly delivery is the easiest way to never run out.",
+        ] },
+        { h: "Local produce and island products", p: [
+          "Fruit, vegetables, honey, coffee and beer are produced on the island or nearby. A weekly basket or a monthly delivery from a local producer is fresher than imported goods and supports island businesses.",
+        ] },
+        { h: "Setting up regular deliveries", p: [
+          "On EverySub you choose a plan, a delivery day and your address, pay once for the period, and the business brings it on schedule. Delivery costs, where there are any, are shown before you pay.",
+        ] },
+      ],
+    },
+    es: {
+      title: "Supermercado y entregas en Roatán: agua, frutas, bebidas y básicos",
+      description: "Cómo abastecer una casa en Roatán: supermercados, entrega de agua purificada, frutas y verduras locales, miel, café y bebidas a domicilio cada semana.",
+      h1: "Compras y entregas en Roatán",
+      intro: "Casi todo llega a Roatán en barco, así que importa más dónde compras y cuándo vas. Los residentes combinan el supermercado con algunas entregas fijas para que nunca falte lo básico.",
+      sections: [
+        { h: "Supermercados", p: [
+          "Los supermercados grandes están en Coxen Hole y French Harbour, y hay tiendas pequeñas en West End y los pueblos. Los productos importados cuestan más y a veces se acaban hasta el siguiente barco, así que guarda reserva de lo que necesitas.",
+        ] },
+        { h: "Agua para tomar", p: [
+          "La mayoría de residentes no toma agua del grifo. Los garrafones de cinco galones de agua purificada se entregan a domicilio, y una entrega semanal es la forma más fácil de que nunca falte.",
+        ] },
+        { h: "Productos locales", p: [
+          "Frutas, verduras, miel, café y cerveza se producen en la isla o cerca. Una canasta semanal o una entrega mensual de un productor local es más fresca que lo importado y apoya a los negocios de la isla.",
+        ] },
+        { h: "Entregas fijas", p: [
+          "En EverySub eliges un plan, el día de entrega y tu dirección, pagas una vez por el periodo y el negocio lo lleva según el calendario. El costo de entrega, si lo hay, se muestra antes de pagar.",
+        ] },
+      ],
+    },
+  },
+  {
+    slug: "digital-nomads-roatan",
+    services: ["food", "cleaning", "pantry", "vehicles", "clubs"],
+    updated: "2026-12-01",
+    en: {
+      title: "Roatán for digital nomads and remote workers: a practical setup",
+      description: "Working remotely from Roatán: internet, where to base yourself, getting around, food and cleaning, and how to set up your month in the first week.",
+      h1: "Working remotely from Roatán",
+      intro: "Roatán keeps UTC−6 all year, the same as US Central time in winter and one hour behind it in summer, and it is a short flight from Houston, Atlanta and Miami, and warm all year. More people now come for a month or three and work from here. This is how to set up your stay so the first week is not spent figuring out logistics.",
+      sections: [
+        { h: "Internet", p: [
+          "Fibre and fixed wireless reach most of the west of the island and Próspera, and mobile data from the local carriers is a good backup. Ask your host for a speed test before you book, and keep a mobile hotspot for calls that cannot drop.",
+        ] },
+        { h: "Where to base yourself", p: [
+          "West End has the most restaurants and nightlife within walking distance. West Bay is beachfront and quieter in the evenings. Sandy Bay and the area around Próspera and Pristine Bay are residential and closer to French Harbour's shops.",
+        ] },
+        { h: "Getting around", p: [
+          "Taxis and minibuses run along the main road, but a rental car or scooter for the month gives you the whole island. Monthly rentals cost much less per day than renting by the day.",
+        ] },
+        { h: "Set up your month in the first week", p: [
+          "The people who enjoy Roatán most set up the routine early: a weekly meal plan or a lunch package, cleaning once a week, water delivery, a gym or beach club membership, and a car. On EverySub each of these is a plan you pay for once and use through the month.",
+        ] },
+      ],
+    },
+    es: {
+      title: "Roatán para nómadas digitales y trabajo remoto: guía práctica",
+      description: "Trabajar a distancia desde Roatán: internet, dónde vivir, cómo moverse, comida y limpieza, y cómo organizar tu mes durante la primera semana.",
+      h1: "Trabajar a distancia desde Roatán",
+      intro: "Roatán usa UTC−6 todo el año, igual que la hora central de EE. UU. en invierno y una hora menos en verano, y está a un vuelo corto de Houston, Atlanta y Miami, y hace calor todo el año. Cada vez más gente viene por uno a tres meses y trabaja desde aquí. Así organizas tu estadía para no pasar la primera semana resolviendo logística.",
+      sections: [
+        { h: "Internet", p: [
+          "La fibra y el inalámbrico fijo llegan a casi todo el oeste de la isla y a Próspera, y los datos móviles de las operadoras locales sirven de respaldo. Pide una prueba de velocidad al anfitrión antes de reservar y ten un hotspot móvil para llamadas importantes.",
+        ] },
+        { h: "Dónde vivir", p: [
+          "West End tiene más restaurantes y vida nocturna a pie. West Bay está frente a la playa y es más tranquila de noche. Sandy Bay y la zona de Próspera y Pristine Bay son residenciales y están más cerca de las tiendas de French Harbour.",
+        ] },
+        { h: "Moverse", p: [
+          "Taxis y buses recorren la carretera principal, pero un carro o una moto rentada por mes te da toda la isla. La renta mensual cuesta mucho menos por día que rentar día a día.",
+        ] },
+        { h: "Organiza tu mes en la primera semana", p: [
+          "Quienes más disfrutan Roatán arman la rutina temprano: un plan de comida semanal o paquete de almuerzos, limpieza una vez por semana, entrega de agua, membresía de gimnasio o beach club, y un carro. En EverySub cada uno es un plan que pagas una vez y usas durante el mes.",
+        ] },
+      ],
+    },
+  },
 ];
 
 /**
@@ -702,7 +1011,7 @@ export const guideBySlug = (slug: string | undefined) => GUIDES.find((g) => g.sl
 export const GUIDES_INDEX = {
   en: {
     title: "Roatán guides — living, getting around and services",
-    description: "Practical guides to Roatán: things to do, moving to the island, renting a car, getting around, cleaning, meal plans, diving and what services cost.",
+    description: "Practical guides to Roatán: things to do, moving to the island, paying, getting around, renting a car, cleaning, meal plans, diving, beach clubs, coffee, gyms, wellness, groceries and remote work.",
     h1: "Guides to life on Roatán",
     intro: "Short, practical answers to the questions people ask before they move to, or stay a while on, Roatán.",
     more: "Plans you can sign up for",
@@ -711,7 +1020,7 @@ export const GUIDES_INDEX = {
   },
   es: {
     title: "Guías de Roatán — vivir, moverse y servicios",
-    description: "Guías prácticas de Roatán: qué hacer, mudarse a la isla, rentar carro, moverse, limpieza, planes de comida, buceo y cuánto cuestan los servicios.",
+    description: "Guías prácticas de Roatán: qué hacer, mudarse, pagar, moverse, rentar carro, limpieza, comida, buceo, beach clubs, café, gimnasios, bienestar, compras y trabajo remoto.",
     h1: "Guías para vivir en Roatán",
     intro: "Respuestas cortas y prácticas a lo que la gente pregunta antes de mudarse o pasar una temporada en Roatán.",
     more: "Planes que puedes contratar",

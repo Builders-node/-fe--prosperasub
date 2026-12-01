@@ -182,6 +182,118 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://everysub.net/guides/paying-in-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/paying-in-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/paying-in-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/paying-in-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/guides/paying-in-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/paying-in-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/paying-in-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/paying-in-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/guides/beach-clubs-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/beach-clubs-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/beach-clubs-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/beach-clubs-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/guides/beach-clubs-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/beach-clubs-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/beach-clubs-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/beach-clubs-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/guides/coffee-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/coffee-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/coffee-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/coffee-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/guides/coffee-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/coffee-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/coffee-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/coffee-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/guides/massage-and-wellness-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/massage-and-wellness-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/massage-and-wellness-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/massage-and-wellness-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/guides/massage-and-wellness-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/massage-and-wellness-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/massage-and-wellness-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/massage-and-wellness-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/guides/gyms-and-fitness-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/gyms-and-fitness-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/gyms-and-fitness-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/gyms-and-fitness-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/guides/gyms-and-fitness-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/gyms-and-fitness-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/gyms-and-fitness-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/gyms-and-fitness-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/guides/groceries-and-delivery-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/groceries-and-delivery-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/groceries-and-delivery-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/groceries-and-delivery-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/guides/groceries-and-delivery-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/groceries-and-delivery-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/groceries-and-delivery-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/groceries-and-delivery-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/guides/digital-nomads-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/digital-nomads-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/digital-nomads-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/digital-nomads-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/guides/digital-nomads-roatan</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/guides/digital-nomads-roatan"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/guides/digital-nomads-roatan"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/guides/digital-nomads-roatan"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://everysub.net/for-business</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
