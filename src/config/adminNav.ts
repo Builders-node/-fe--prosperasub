@@ -3,7 +3,7 @@
  *   Work: Today · Orders · Applications · Support
  *   Catalog: Businesses · Plans · Vehicles · Reviews · Services & categories
  *   People & money: Customers · Finance · Analytics
- *   Marketing: Banners · Collections · Promotions · Promo codes · Discounts · Announcements
+ *   Marketing: Banners · Collections · Promotions · Promo codes · Discounts · Announcements · Partners & sites
  *   Settings: Payments · Locations · Delivery · Tags · Team · Audit log · Diagnostics
  * A URL takes the permission of the nav item that covers it (permissionsForPath).
  */
@@ -12,7 +12,7 @@ import {
   BarChart3, CalendarDays, DollarSign,
   BellRing, FileText, Layers, LayoutDashboard, MapPin, Megaphone, Sparkles, TicketPercent,
   LifeBuoy, ShieldCheck, Users, Building2, CarFront, Star, Wrench, LayoutGrid, Tag, Truck,
-  Inbox, ListChecks, CreditCard, BadgePercent } from "lucide-react";
+  Inbox, ListChecks, CreditCard, BadgePercent, Award } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { adminRoutes } from "./adminRoutes";
 import { tr } from "@/lib/tr";
@@ -127,6 +127,8 @@ export const GROWTH_SECTION: NavSection = {
       permissions: ["payments.read"] },
     { label: tr("Announcements"), path: adminRoutes.superAdminAnnouncements, icon: BellRing,
       permissions: ["users.read"] },
+    { label: tr("Partners & sites"), path: adminRoutes.superAdminPartners, icon: Award,
+      permissions: ["admin_settings.read"] },
   ],
 };
 

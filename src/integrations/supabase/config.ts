@@ -89,6 +89,8 @@ const EDGE_ROUTES: RegExp[] = [
   /^\/mail\/new-order$/,
   // Bank transfer / Tigo Money: "I've sent it" alerts the admins (Edge routes/manual-payments.ts).
   /^\/payments\/manual\/notify$/,
+  // Web push opt-in (Edge routes/push.ts).
+  /^\/push\/(config|subscribe|unsubscribe|test)$/,
   /^\/account\/providers\/[^/]+\/review-request$/,
   /^\/admin\/providers\/[^/]+\/went-live$/,
   /^\/admin\/provider-applications\/[^/]+\/decision$/,

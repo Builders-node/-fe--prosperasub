@@ -250,6 +250,8 @@ export function buildSubscriptionWrite(
         total_charged_cents: a.chargedCents,
         // Which ad / landing variant sold it — see lib/attribution.ts.
         attribution: readAttribution(),
+        // The employee who sold it (QR ?staff=CODE), for their bonus.
+        staff_code: readAttribution()?.staff?.toUpperCase().replace(/[^A-Z0-9_-]/g, "").slice(0, 32) || null,
       },
       ...promo,
       ...credit,

@@ -32,6 +32,7 @@ export const adminRoutes = {
   superAdminLocations: "/admin/locations",
   superAdminTags: "/admin/tags",
   superAdminAds: "/admin/ads",
+  superAdminPartners: "/admin/partners",
   superAdminRoles: "/admin/roles",
   superAdminAuditLogs: "/admin/audit-logs",
   // Its own item under Work; the URL stays under Businesses so old links hold.

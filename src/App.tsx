@@ -92,6 +92,8 @@ const NavbarStates = import.meta.env.DEV ? lazy(() => import("./pages/dev/Navbar
 // keeps its own /services/food/:id detail page (richer legacy layout).
 const ProviderDetail = lazy(() => import("./pages/ProviderDetail"));
 const PlanCheckout = lazy(() => import("./pages/PlanCheckout"));
+const Partners = lazy(() => import("./pages/admin/Partners"));
+const MiniSite = lazy(() => import("./pages/MiniSite"));
 const ServicePage = lazy(() => import("./pages/ServicePage"));
 const PlanDetail = lazy(() => import("./pages/PlanDetail"));
 
@@ -544,6 +546,9 @@ const App = () => {
                 <ProtectedRoute allowedRoles={['super_admin']} requiredPermissions={["admin_settings.read"]}><Locations /></ProtectedRoute>
               } />
               <Route path="/admin/food/residences" element={<Navigate to="/admin/locations" replace />} />
+              <Route path="/admin/partners" element={
+                <ProtectedRoute allowedRoles={['super_admin']} requiredPermissions={["admin_settings.read"]}><Partners /></ProtectedRoute>
+              } />
               <Route path="/admin/ads" element={
                 <ProtectedRoute allowedRoles={['super_admin']} requiredPermissions={["admin_settings.read"]}><AdsManagement /></ProtectedRoute>
               } />
@@ -559,6 +564,9 @@ const App = () => {
                 <ProtectedRoute allowedRoles={['super_admin']}><BeachClubCourts /></ProtectedRoute>
               } />
               {/* Catch-all */}
+              {/* A Pro business's own page, everysub.net/<slug>. Last, so every
+                  real route wins; an unknown slug falls through to NotFound. */}
+              <Route path="/:siteSlug" element={<MiniSite />} />
               <Route path="*" element={<NotFound />} />
                 </Routes>
                 </div>

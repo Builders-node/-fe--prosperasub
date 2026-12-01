@@ -46,6 +46,7 @@ import { CryptoGatewayPanel } from "@/components/payment/CryptoGatewayPanel";
 import { BankTransferPanel, orderCodeFor } from "@/components/payment/BankTransferPanel";
 import { LempiraHint } from "@/components/payment/LempiraHint";
 import { notifyManualPayment } from "@/lib/payments/manualPayment";
+import { PushOptIn } from "@/components/push/PushOptIn";
 import { attachPaymentReference } from "@/lib/payments/pendingReference";
 import { useInvoicePayment } from "@/hooks/useInvoicePayment";
 import { serviceListingHref, serviceSlug } from "@/lib/services/serviceUrls";
@@ -858,6 +859,7 @@ const UniversalPlanCheckout = () => {
           />
           {/* What happens now — in the business's own words (this plan's,
               else the business's), or EverySub's until it writes some. */}
+          <PushOptIn className="mt-4" />
           <HowItWorksSection providerId={plan.providerUniversalId} planId={plan.universalId} className="mt-4" />
         </div>
       </UserLayout>
