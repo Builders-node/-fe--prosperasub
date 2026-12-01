@@ -1,4 +1,4 @@
-import { Bitcoin, Check, Coins, CreditCard, type LucideIcon } from "lucide-react";
+import { Bitcoin, Check, Coins, CreditCard, Landmark, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { PaymentMethod } from "./PaymentMethodSelector";
 import { tr } from "@/lib/tr";
@@ -24,19 +24,20 @@ interface Props {
   available?: PaymentMethod[];
 }
 
-const ALL: PaymentMethod[] = ["paypal", "lightning", "onchain", "crypto_gateway"];
+const ALL: PaymentMethod[] = ["paypal", "bank_transfer", "lightning", "onchain", "crypto_gateway"];
 const BTC: PaymentMethod[] = ["lightning", "onchain"];
 
-type Tile = "card" | "bitcoin" | "crypto";
+type Tile = "card" | "local" | "bitcoin" | "crypto";
 
 const TILES: Record<Tile, { label: string; sub: string; tile: string; Icon: LucideIcon }> = {
   card:    { label: tr("Card or PayPal"), sub: tr("Visa · Mastercard · PayPal"), tile: "bg-[#5b6ee1]", Icon: CreditCard },
   bitcoin: { label: tr("Bitcoin"),        sub: tr("Lightning or on-chain"),       tile: "bg-[#f7931a]", Icon: Bitcoin },
+  local:   { label: tr("Bank or Tigo Money"), sub: tr("BAC · Ficohsa · Tigo Money"), tile: "bg-[#0f766e]", Icon: Landmark },
   crypto:  { label: tr("Other crypto"),   sub: tr("USDT · ETH…"),                 tile: "bg-[#26a17b]", Icon: Coins },
 };
 
 const tileOf = (m: PaymentMethod): Tile =>
-  m === "paypal" ? "card" : m === "crypto_gateway" ? "crypto" : "bitcoin";
+  m === "paypal" ? "card" : m === "bank_transfer" ? "local" : m === "crypto_gateway" ? "crypto" : "bitcoin";
 
 export function PaymentMethodTiles({ value, onChange, disabled, available }: Props) {
   const methods = ALL.filter((m) => (available ?? ALL).includes(m));
@@ -50,6 +51,7 @@ export function PaymentMethodTiles({ value, onChange, disabled, available }: Pro
 
   const tiles: Tile[] = [];
   if (methods.includes("paypal")) tiles.push("card");
+  if (methods.includes("bank_transfer")) tiles.push("local");
   if (rails.length) tiles.push("bitcoin");
   if (methods.includes("crypto_gateway")) tiles.push("crypto");
 
@@ -57,13 +59,14 @@ export function PaymentMethodTiles({ value, onChange, disabled, available }: Pro
   const pick = (t: Tile) => {
     if (t === "card") onChange("paypal");
     else if (t === "crypto") onChange("crypto_gateway");
+    else if (t === "local") onChange("bank_transfer");
     // Keep the network already chosen; otherwise Lightning — instant and cheap.
     else onChange(BTC.includes(value) && rails.includes(value) ? value : rails[0]);
   };
 
   return (
     <div className="space-y-2">
-      <div className={cn("grid gap-2", tiles.length === 1 ? "grid-cols-1" : tiles.length === 2 ? "grid-cols-2" : "grid-cols-3")}>
+      <div className={cn("grid gap-2", tiles.length === 1 ? "grid-cols-1" : tiles.length === 2 || tiles.length === 4 ? "grid-cols-2" : "grid-cols-3")}>
         {tiles.map((t) => {
           const active = activeTile === t;
           const { label, sub, tile, Icon } = TILES[t];

@@ -1,4 +1,5 @@
 import { ChevronRight } from "lucide-react";
+import { LempiraHint } from "@/components/payment/LempiraHint";
 import { Photo } from "@/components/patterns/Photo";
 import { formatUSD } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
@@ -150,6 +151,10 @@ export function ResumeCard({
         <div className="flex items-center justify-between border-t border-border/60 pt-2">
           <dt className="text-[14px] font-semibold text-foreground">{tr("Total")}</dt>
           <dd className="text-[16px] font-semibold tabular-nums text-foreground">{formatUSD(totalCents)}</dd>
+        </div>
+        {/* Local customers think in lempiras; the charge stays in dollars. */}
+        <div className="flex justify-end">
+          <LempiraHint cents={totalCents} className="text-meta" />
         </div>
       </dl>
     </CheckoutCard>

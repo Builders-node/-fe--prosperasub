@@ -517,6 +517,9 @@ const AdminDashboard = () => {
                     ? <PaymentReference method={approving.method} reference={approving.reference} />
                     : <span className="text-meta">{tr("No payment reference")}</span>}
                 </div>
+                {approving?.method === "bank_transfer" && (
+                  <p className="text-foreground">{tr("Bank transfer or Tigo Money: check that the money is in the account (order code in the description) before approving. The business is told about the order when you approve.")}</p>
+                )}
                 {approving && autoChecked(approving.method) && (
                   <p className="text-attention">{tr("This method is checked automatically. Approve only if you received the money another way — an abandoned checkout looks exactly like this row.")}</p>
                 )}

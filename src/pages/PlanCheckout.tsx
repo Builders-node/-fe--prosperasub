@@ -43,6 +43,9 @@ import { PayPalSubscriptionPanel } from "@/components/payment/PayPalSubscription
 import { InvoiceQrPanel } from "@/components/payment/InvoiceQrPanel";
 import { Spinner } from "@/components/ui/spinner";
 import { CryptoGatewayPanel } from "@/components/payment/CryptoGatewayPanel";
+import { BankTransferPanel, orderCodeFor } from "@/components/payment/BankTransferPanel";
+import { LempiraHint } from "@/components/payment/LempiraHint";
+import { notifyManualPayment } from "@/lib/payments/manualPayment";
 import { attachPaymentReference } from "@/lib/payments/pendingReference";
 import { useInvoicePayment } from "@/hooks/useInvoicePayment";
 import { serviceListingHref, serviceSlug } from "@/lib/services/serviceUrls";
@@ -120,6 +123,8 @@ const UniversalPlanCheckout = () => {
   const [showPayment, setShowPayment] = useState(false);
   const [isPaid, setIsPaid] = useState(false);
   const [showSuccess, setShowSuccess] = useState(false);
+  /** A bank / Tigo Money order: placed, but waiting for an admin to see the money. */
+  const [awaitingConfirmation, setAwaitingConfirmation] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
   const [startDate, setStartDate] = useState(format(nowHN(), "yyyy-MM-dd"));
   // The universal checkout collected nothing but a start date. Every other
@@ -140,8 +145,13 @@ const UniversalPlanCheckout = () => {
   const { btcPrice, isLoading: isPriceLoading, convertToSats, refreshPrice } = useBtcPrice();
   // Renewals are verified server-side per rail; the renewal endpoint checks a
   // crypto-gateway payment with NOWPayments too, so renewals offer it as well.
+  // A bank transfer is confirmed by hand, and the renewal endpoint only
+  // extends a period against a payment it can verify itself, so renewals
+  // never offer it.
   const { enabled: enabledMethods, addSurchargeCents, surchargePercent } = usePaymentMethods({
-    supported: ["lightning", "onchain", "crypto_gateway", "paypal"],
+    supported: renewSubId
+      ? ["lightning", "onchain", "crypto_gateway", "paypal"]
+      : ["lightning", "onchain", "crypto_gateway", "paypal", "bank_transfer"],
   });
 
   useEffect(() => {
@@ -655,11 +665,18 @@ const UniversalPlanCheckout = () => {
       pendingExtraIdsRef.current = rows.slice(1).map((r: { id: string }) => r.id);
       return rows[0];
     },
-    onSuccess: (row: any) => {
-      // The business that has to fulfil this hears about it now — owner and
-      // team both. Fire-and-forget; the reconcile cron covers a tab that dies
-      // first, and the server's ledger stops the two colliding.
-      void notifyProviderOfOrder(subTable() as any, row?.id);
+    onSuccess: (row: any, o) => {
+      if (o.status === "pending") {
+        // Not paid yet: the admin checks the account first, and the business
+        // hears about the order when the admin confirms it.
+        void notifyManualPayment(subTable() as any, row?.id, o.paymentRef);
+        setAwaitingConfirmation(true);
+      } else {
+        // The business that has to fulfil this hears about it now — owner and
+        // team both. Fire-and-forget; the reconcile cron covers a tab that dies
+        // first, and the server's ledger stops the two colliding.
+        void notifyProviderOfOrder(subTable() as any, row?.id);
+      }
       queryClient.invalidateQueries({ queryKey: ["my-universal-subscriptions"] });
       queryClient.invalidateQueries({ queryKey: ["admin-marketplace-subscriptions"] });
       // A renewal changes a row the subscriptions page is already showing, and
@@ -729,7 +746,7 @@ const UniversalPlanCheckout = () => {
 
       // Both take the money in their own panel (PayPal's buttons, the coin
       // picker), so there is nothing to generate here.
-      if (paymentMethod === "paypal" || paymentMethod === "crypto_gateway") {
+      if (paymentMethod === "paypal" || paymentMethod === "crypto_gateway" || paymentMethod === "bank_transfer") {
         setShowPayment(true);
         return;
       }
@@ -823,9 +840,11 @@ const UniversalPlanCheckout = () => {
           <CheckoutSuccessPanel
             icon={Sparkles}
             amount={formatUSD(effectiveTotalCents)}
-            eyebrow={renewing ? tr("Subscription extended") : plan.oneTime ? tr("Purchase confirmed") : tr("Subscription confirmed")}
+            eyebrow={awaitingConfirmation ? tr("Order placed — confirming your payment") : renewing ? tr("Subscription extended") : plan.oneTime ? tr("Purchase confirmed") : tr("Subscription confirmed")}
             subtitle={
-              renewing
+              awaitingConfirmation
+                ? tr("We'll check the transfer and confirm your {name} within a few hours. You'll get an email and the business will contact you on WhatsApp.", { name: plan.name })
+                : renewing
                 ? tr("Your {name} now runs through {endDate}.", { name: plan.name, endDate: format(endDate, "d MMM yyyy", { locale: dfLocale }) })
                 : plan.oneTime
                 ? tr("{name} is yours. We'll be in touch with the details.", { name: plan.name })
@@ -1240,7 +1259,23 @@ const UniversalPlanCheckout = () => {
 
         <div className="md:hidden">{resume}</div>
 
-        {showPayment && paymentMethod === "paypal" ? (
+        {showPayment && paymentMethod === "bank_transfer" ? (
+          <BankTransferPanel
+            totalCents={effectiveTotalCents}
+            orderCode={orderCodeFor(pendingSubIdRef.current)}
+            submitting={createSubscription.isPending}
+            onBack={backToMethods}
+            onSent={(reference) => {
+              if (mutationCalledRef.current) return;
+              mutationCalledRef.current = true;
+              createSubscription.mutate({
+                paymentRef: reference || orderCodeFor(pendingSubIdRef.current),
+                status: "pending",
+                method: "bank_transfer",
+              });
+            }}
+          />
+        ) : showPayment && paymentMethod === "paypal" ? (
           <section className="overflow-hidden rounded-radius-md bg-card p-4">
             <h2 className="mb-4 text-xl font-semibold tracking-[-0.02em] text-foreground">{tr("Pay with PayPal")}</h2>
             {isPaid ? (

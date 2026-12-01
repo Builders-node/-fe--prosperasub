@@ -10,7 +10,7 @@ const DEFAULT_SUPPORTED: PaymentMethod[] = ["lightning", "onchain", "paypal"];
  * default to on when their settings row is missing (that is how they shipped);
  * a new rail must not appear at every till the moment the code deploys.
  */
-const OFF_UNLESS_ENABLED = new Set<PaymentMethod>(["crypto_gateway"]);
+const OFF_UNLESS_ENABLED = new Set<PaymentMethod>(["crypto_gateway", "bank_transfer"]);
 
 /**
  * Global payment-method on/off toggles (set in the admin Finance page).

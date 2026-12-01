@@ -1,4 +1,4 @@
-import { Zap, Bitcoin, Coins, Wallet, Banknote, Gift, HandCoins, Minus, ExternalLink, type LucideIcon } from "lucide-react";
+import { Zap, Bitcoin, Coins, Wallet, Banknote, Gift, HandCoins, Landmark, Minus, ExternalLink, type LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { tr } from "@/lib/tr";
 
@@ -14,13 +14,14 @@ export function normalizePaymentMethod(method?: string | null): PaymentMethodKey
   // Any non-Bitcoin coin through the gateway (NOWPayments…). Not "crypto":
   // that value belongs to historical Infinita/LIVES rows.
   if (m === "crypto_gateway") return "crypto_gateway";
+  if (m === "bank_transfer" || m === "tigo" || m === "tigo_money") return "bank_transfer";
   if (m === "cash") return "cash";
   if (m === "free" || m === "comp") return "free";
   if (m === "manual" || m === "external" || m === "offline" || m === "bank") return "manual";
   return "unknown";
 }
 
-type PaymentMethodKey = "lightning" | "onchain" | "infinita" | "crypto_gateway" | "paypal" | "cash" | "free" | "manual" | "unknown";
+type PaymentMethodKey = "lightning" | "onchain" | "infinita" | "crypto_gateway" | "paypal" | "bank_transfer" | "cash" | "free" | "manual" | "unknown";
 
 const META: Record<PaymentMethodKey, { label: string; Icon: LucideIcon; className: string }> = {
   lightning: { label: tr("Lightning"), Icon: Zap,      className: "bg-muted text-foreground" },
@@ -28,6 +29,7 @@ const META: Record<PaymentMethodKey, { label: string; Icon: LucideIcon; classNam
   infinita:  { label: "LIVES",     Icon: Coins,    className: "bg-muted text-foreground" },
   crypto_gateway: { label: tr("Crypto"), Icon: Coins, className: "bg-muted text-foreground" },
   paypal:    { label: tr("PayPal"),    Icon: Wallet,   className: "bg-muted text-foreground" },
+  bank_transfer: { label: tr("Bank / Tigo"), Icon: Landmark, className: "bg-muted text-foreground" },
   cash:      { label: tr("Cash"),      Icon: Banknote, className: "bg-muted text-foreground" },
   free:      { label: tr("Free"),      Icon: Gift,     className: "bg-muted text-foreground" },
   manual:    { label: tr("Manual"),    Icon: HandCoins, className: "bg-muted text-foreground" },

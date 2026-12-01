@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { Bitcoin, Coins, CreditCard, Zap } from "lucide-react";
+import { Bitcoin, Coins, CreditCard, Landmark, Zap } from "lucide-react";
+import { LocalPaymentCard } from "@/components/admin/LocalPaymentCard";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import SuperAdminLayout from "@/components/admin/SuperAdminLayout";
@@ -26,11 +27,12 @@ const PAYMENT_METHOD_META = [
   { method: "lightning", label: tr("Lightning"), description: tr("Instant Bitcoin Lightning payments (Blink)."), icon: Zap },
   { method: "onchain", label: tr("On-chain Bitcoin"), description: tr("On-chain BTC via Blink."), icon: Bitcoin },
   { method: "paypal", label: tr("PayPal"), description: tr("Pay with PayPal or card."), icon: CreditCard },
+  { method: "bank_transfer", label: tr("Bank transfer / Tigo Money"), description: tr("Customer pays into your account; you confirm it in the Dashboard's Awaiting payment queue. Plan checkout only, not renewals."), icon: Landmark },
   { method: "crypto_gateway", label: tr("Other crypto"), description: tr("USDT, USDC, ETH, SOL… via the crypto gateway (NOWPayments). Needs NOWPAYMENTS_API_KEY on the backend."), icon: Coins },
 ] as const;
 
 /** Off until switched on — mirrors usePaymentMethods, so the toggle shows what the till does. */
-const OFF_UNLESS_ENABLED = new Set<string>(["crypto_gateway"]);
+const OFF_UNLESS_ENABLED = new Set<string>(["crypto_gateway", "bank_transfer"]);
 
 const methodLabel = (m: string | null) => PAYMENT_METHOD_META.find((x) => x.method === m)?.label ?? m ?? "";
 
@@ -168,6 +170,7 @@ export default function PaymentSettings() {
                 })}
               </div>
             </section>
+            <LocalPaymentCard />
       <AlertDialog open={!!confirmDisable} onOpenChange={(o) => !o && setConfirmDisable(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>

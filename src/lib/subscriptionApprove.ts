@@ -21,6 +21,7 @@
 import { adminApi, supabaseDb } from "@/integrations/supabase/client";
 import { logAuditEvent, type AuditAction, type EntityType } from "@/lib/auditLog";
 import { tr } from "@/lib/tr";
+import { notifyProviderOfOrder } from "@/lib/orders/notifyProvider";
 
 export type ApproveService = "cleaning" | "food" | "beach" | "plan" | "cars";
 
@@ -161,6 +162,13 @@ export async function approvePayment(
   if (opts.adminUserId) {
     await logAuditEvent(opts.adminUserId, "approve" as AuditAction, meta.auditEntity, id, patch);
   }
+
+  // A bank transfer or Tigo Money order told nobody but the admin when it was
+  // placed. Now that the money is confirmed, the business hears about it the
+  // same way a card order does. The server's ledger makes a repeat a no-op.
+  if (meta.table !== "rental_bookings" && (existing as any)?.payment_status !== "paid") {
+    void notifyProviderOfOrder(meta.table as "provider_subscriptions" | "food_subscriptions" | "cleaning_subscriptions", rowId);
+  }
 }
 
 /** True when a row should offer an "Approve" / "Mark paid" action. */
@@ -189,6 +197,7 @@ export const PAYMENT_METHOD_OPTIONS = [
   { value: "lightning", label: tr("Lightning") },
   { value: "onchain",   label: tr("On-chain BTC") },
   { value: "paypal",    label: tr("PayPal") },
+  { value: "bank_transfer", label: tr("Bank transfer / Tigo Money") },
 ] as const;
 
 /**

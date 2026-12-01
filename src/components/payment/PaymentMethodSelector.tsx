@@ -1,4 +1,4 @@
-import { Zap, Bitcoin, Check, Coins } from "lucide-react";
+import { Zap, Bitcoin, Check, Coins, Landmark } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { tr } from "@/lib/tr";
 
@@ -7,7 +7,13 @@ import { tr } from "@/lib/tr";
  * through a gateway; see backend/src/payments/crypto-gateway. A checkout opts
  * in to it through `usePaymentMethods({ supported })`; the others never see it.
  */
-export type PaymentMethod = "lightning" | "onchain" | "paypal" | "crypto_gateway";
+export type PaymentMethod = "lightning" | "onchain" | "paypal" | "crypto_gateway" | "bank_transfer";
+
+/**
+ * `bank_transfer` — a local transfer (BAC, Ficohsa, Banpaís…) or Tigo Money.
+ * Nothing verifies it automatically: the order stays pending until an admin
+ * confirms the money arrived in the Dashboard's "Awaiting payment" queue.
+ */
 
 interface Props {
   value: PaymentMethod;
@@ -24,7 +30,7 @@ const PayPalIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const ALL: PaymentMethod[] = ["lightning", "onchain", "crypto_gateway", "paypal"];
+const ALL: PaymentMethod[] = ["lightning", "onchain", "crypto_gateway", "paypal", "bank_transfer"];
 
 // Yandex Lavka pattern: each method is a row with a brand-tinted icon tile
 // (48×48 rounded), title + subtitle, and a filled/outlined radio circle on the
@@ -61,6 +67,13 @@ const META: Record<
     tileBg: "bg-[#26a17b]/15",
     iconColor: "text-[#26a17b]",
     Icon: ({ className }) => <Coins className={className} />,
+  },
+  bank_transfer: {
+    label: tr("Bank transfer or Tigo Money"),
+    subtitle: tr("Confirmed by our team within a few hours"),
+    tileBg: "bg-[#0f766e]/15",
+    iconColor: "text-[#0f766e]",
+    Icon: ({ className }) => <Landmark className={className} />,
   },
 };
 
