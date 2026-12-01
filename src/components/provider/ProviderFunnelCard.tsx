@@ -20,7 +20,11 @@ import { tr, trx } from "@/lib/tr";
 
 interface Stage { key: string; label: string; count: number }
 interface PlanRow { id: string; name: string; views: number; checkouts: number; paid: number }
-interface Funnel { enabled: boolean; days: number; stages: Stage[]; plans: PlanRow[] }
+interface Funnel {
+  enabled: boolean; days: number; stages: Stage[]; plans: PlanRow[];
+  /** The business's own mini-site (Pro): visits and WhatsApp taps. */
+  site?: { views: number; whatsappClicks: number };
+}
 
 const PERIODS = [7, 30, 90] as const;
 
@@ -120,6 +124,12 @@ export function ProviderFunnelCard({ providerId }: { providerId: string }) {
           </ol>
 
           {leak && <p className="text-[13px] leading-[18px] text-muted-foreground">{leak}</p>}
+
+          {!!q.data?.site && (q.data.site.views > 0 || q.data.site.whatsappClicks > 0) && (
+            <p className="text-[13px] leading-[18px] text-muted-foreground">
+              {trx("Your own site: {views} visits · {wa} WhatsApp taps", { views: q.data.site.views, wa: q.data.site.whatsappClicks })}
+            </p>
+          )}
 
           {(q.data?.plans.length ?? 0) > 0 && (
             <div>

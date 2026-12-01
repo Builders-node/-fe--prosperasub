@@ -1,4 +1,5 @@
 import { describeEntitlement, readEntitlements } from "@/lib/plans/entitlements";
+import { FoundingPartnerBadge } from "@/components/provider/FoundingPartnerBadge";
 import { DealPanel } from "@/components/discounts/DealPanel";
 import { useTrackFunnel } from "@/lib/funnel";
 import { UpsellSection } from "@/components/patterns/UpsellSection";
@@ -7,7 +8,7 @@ import { FavoriteButton } from "@/components/patterns/FavoriteButton";
 import { gaItem, trackEvent } from "@/lib/analytics/ga";
 import { Photo } from "@/components/patterns/Photo";
 import { useEffect, useMemo, useState } from "react";
-import { Link, Navigate, useLocation, useNavigate, useParams } from "react-router-dom";
+import { Link, Navigate, useLocation, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { recordPlanView } from "@/lib/recentlyViewed";
 import { useGoBack } from "@/hooks/useGoBack";
 import { useQuery } from "@tanstack/react-query";
@@ -121,6 +122,9 @@ const PlanDetail = () => {
   // /plans/:planId is the address; /services/:archetypeKey/plans/:planId is
   // the old one, still served so its links open (and are then replaced).
   const { archetypeKey: urlArchetype = "", planId = "" } = useParams<{ archetypeKey: string; planId: string }>();
+  const [planSearch] = useSearchParams();
+  /** Arrived from a business's own mini-site (everysub.net/<slug>). */
+  const fromMiniSite = !!planSearch.get("site");
   const navigate = useNavigate();
   const location = useLocation();
   const goBack = useGoBack("/discovery");
@@ -900,6 +904,9 @@ const PlanDetail = () => {
                 ) : (
                   <span className="font-semibold text-foreground">{providerName}</span>
                 )}
+                {(providerQ.data as { founding_partner?: boolean } | undefined)?.founding_partner && (
+                  <FoundingPartnerBadge className="ml-2 align-middle" />
+                )}
               </p>
             )}
             {description && (
@@ -1044,15 +1051,17 @@ const PlanDetail = () => {
         );
       })()}
 
-      {/* From other businesses — "More from" above already covers this one. */}
-      <UpsellSection
+      {/* From other businesses — "More from" above already covers this one.
+          Not when the visitor came from the business's own mini-site
+          (?site=…): that page promised them only this business. */}
+      {!fromMiniSite && <UpsellSection
         title={tr("Goes well with this")}
         placement="plan"
         exclude={[planKey, plan.id, offer?.id]}
         excludeProviderId={plan.providerId}
         className="app-container mt-1 py-3 md:mt-4"
         gridClassName="md:grid-cols-2 lg:grid-cols-3"
-      />
+      />}
 
       {/*
         The design ends the screen here — no tab bar. A plan page is a decision,

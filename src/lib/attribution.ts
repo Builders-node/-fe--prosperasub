@@ -11,11 +11,15 @@
  * Last touch wins — a new visit with parameters replaces the old ones — and
  * an entry older than 30 days is ignored rather than credited to a campaign
  * that ended.
+ *
+ * `staff` is a business employee's code (a QR on the counter carries
+ * ?staff=MARIA). It is copied to metadata.staff_code so the admin report
+ * (staff_code_sales) can count that person's sales for their bonus.
  */
 
 const KEY = "everysub_attribution";
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000;
-const PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "landing_variant", "gclid", "fbclid", "ref"];
+const PARAMS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term", "landing_variant", "gclid", "fbclid", "ref", "staff"];
 
 export type Attribution = Partial<Record<(typeof PARAMS)[number], string>> & { landed_at: string };
 
