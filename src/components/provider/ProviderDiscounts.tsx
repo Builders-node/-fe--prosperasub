@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { BadgePercent, CalendarRange, Copy, Pause, Play, Plus, Sparkles, Square, UserPlus, Wallet } from "lucide-react";
+import { BadgePercent, CalendarRange, Check, ChevronRight, Copy, Pause, Play, Plus, Sparkles, Square, UserPlus, Wallet } from "lucide-react";
 import { toast } from "sonner";
 
 import { ResponsiveDialog } from "@/components/patterns/ResponsiveDialog";
@@ -399,11 +399,16 @@ function DiscountWizard({ providerId, data, initialKind, from, onClose, onCreate
       }
     >
       {step === 0 && (
-        <div className="grid gap-2">
+        // One full-width row per kind: a stack of cards that each hugged its
+        // own sentence left a ragged right edge. Tapping a row picks it and
+        // moves on, so the row reads as a link (chevron); the picked one, seen
+        // again on Back, carries the ring and a check.
+        <div role="radiogroup" aria-label={tr("Discount type")} className="flex flex-col gap-2">
           {(Object.keys(KIND_META) as DiscountKind[]).map((k) => {
             const M = KIND_META[k];
+            const selected = kind === k;
             return (
-              <button key={k} type="button"
+              <button key={k} type="button" role="radio" aria-checked={selected}
                 onClick={() => {
                   setKind(k);
                   if (k === "intro" && !from) setPct("50");
@@ -411,12 +416,20 @@ function DiscountWizard({ providerId, data, initialKind, from, onClose, onCreate
                   if (k === "prepay") setEndsOn(""); else if (!endsOn) setEndsOn(addDaysISO(today, 7));
                   setStep(1);
                 }}
-                className={cn("flex items-start gap-3 rounded-radius-md p-3 text-left transition-colors", kind === k ? "bg-inset ring-2 ring-foreground" : "bg-inset hover:bg-muted")}>
-                <M.icon className="mt-0.5 h-5 w-5 shrink-0 text-muted-foreground" />
-                <span>
+                className={cn(
+                  "group flex w-full items-center gap-3 rounded-radius-md bg-inset p-3 text-left transition-colors",
+                  selected ? "ring-2 ring-inset ring-foreground" : "hover:bg-muted",
+                )}>
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-radius-md bg-card">
+                  <M.icon className="h-5 w-5 text-foreground" />
+                </span>
+                <span className="min-w-0 flex-1">
                   <span className="block text-title font-semibold text-foreground">{M.label}</span>
                   <span className="block text-meta text-muted-foreground">{M.blurb}</span>
                 </span>
+                {selected
+                  ? <Check className="h-5 w-5 shrink-0 text-foreground" />
+                  : <ChevronRight className="h-5 w-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5" />}
               </button>
             );
           })}

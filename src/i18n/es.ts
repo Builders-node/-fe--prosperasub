@@ -1918,6 +1918,7 @@ export const ES: Record<string, string> = {
   "New damage, if any — leave empty if none": "Daños nuevos, si los hay; déjalo vacío si no hay",
   "New date *": "Nueva fecha *",
   "New discount": "Nuevo descuento",
+  "Discount type": "Tipo de descuento",
   "New food subscription": "Nueva suscripción de comida",
   "New group": "Nuevo grupo",
   "New here? {first}{per} for {n}": "¿Eres nuevo? {first}{per} por {n}",
