@@ -3,7 +3,7 @@
  *   Work: Today · Orders · Applications · Support
  *   Catalog: Businesses · Plans · Vehicles · Reviews · Services & categories
  *   People & money: Customers · Finance · Analytics
- *   Marketing: Banners · Collections · Promotions · Promo codes · Discounts · Announcements · Partners & sites
+ *   Marketing: Banners · Collections · QR showcases · Promotions · Promo codes · Discounts · Announcements · Partners & sites
  *   Settings: Payments · Locations · Delivery · Tags · Team · Audit log · Diagnostics
  * A URL takes the permission of the nav item that covers it (permissionsForPath).
  */
@@ -11,7 +11,7 @@
 import {
   BarChart3, CalendarDays, DollarSign,
   BellRing, FileText, Layers, LayoutDashboard, MapPin, Megaphone, Sparkles, TicketPercent,
-  LifeBuoy, ShieldCheck, Users, Building2, CarFront, Star, Wrench, LayoutGrid, Tag, Truck,
+  LifeBuoy, ShieldCheck, Users, Building2, CarFront, Star, Wrench, LayoutGrid, Tag, Truck, QrCode,
   Inbox, ListChecks, CreditCard, BadgePercent, Award } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { adminRoutes } from "./adminRoutes";
@@ -119,6 +119,8 @@ export const GROWTH_SECTION: NavSection = {
       permissions: ["admin_settings.read"] },
     { label: tr("Collections"), path: adminRoutes.superAdminCollections, icon: LayoutGrid,
       permissions: ["admin_settings.read"] },
+    { label: tr("QR showcases"), path: adminRoutes.superAdminQrShowcases, icon: QrCode,
+      permissions: ["payments.read"] },
     { label: tr("Promotions"), path: adminRoutes.superAdminPromotions, icon: Sparkles,
       permissions: ["payments.read"] },
     { label: tr("Promo codes"), path: adminRoutes.superAdminPromoCodes, icon: TicketPercent,

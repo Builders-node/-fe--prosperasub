@@ -62,6 +62,7 @@ const LeavingFeedback = lazy(() => import("./pages/user/LeavingFeedback"));
 const Favorites = lazy(() => import("./pages/user/Favorites"));
 const CollectionsIndex = lazy(() => import("./pages/Collections"));
 const CollectionPage = lazy(() => import("./pages/CollectionPage"));
+const Stay = lazy(() => import("./pages/Stay"));
 const GuidesIndex = lazy(() => import("./pages/Guides"));
 const GuidePage = lazy(() => import("./pages/Guides").then((m) => ({ default: m.GuidePage })));
 const Notifications = lazy(() => import("./pages/user/Notifications"));
@@ -130,6 +131,7 @@ const AdsManagement = lazy(() => import("./pages/admin/AdsManagement"));
 const AdminPromotions = lazy(() => import("./pages/admin/Promotions"));
 const AdminDiscounts = lazy(() => import("./pages/admin/Discounts"));
 const AdminCollections = lazy(() => import("./pages/admin/Collections"));
+const AdminQrShowcases = lazy(() => import("./pages/admin/QrShowcases"));
 const AdminDelivery = lazy(() => import("./pages/admin/Delivery"));
 const Courier = lazy(() => import("./pages/Courier"));
 const AdminTags = lazy(() => import("./pages/admin/Tags"));
@@ -381,6 +383,7 @@ const App = () => {
               <Route path="/favorites" element={<Favorites />} />
               <Route path="/collections" element={<CollectionsIndex />} />
               <Route path="/collections/:slug" element={<CollectionPage />} />
+              <Route path="/stay/:slug" element={<Stay />} />
               <Route path="/guides" element={<GuidesIndex />} />
               <Route path="/guides/:slug" element={<GuidePage />} />
               <Route path="/feedback/leaving" element={
@@ -478,6 +481,9 @@ const App = () => {
               } />
               <Route path="/admin/collections" element={
                 <ProtectedRoute allowedRoles={['super_admin']} requiredPermissions={["admin_settings.read"]}><AdminCollections /></ProtectedRoute>
+              } />
+              <Route path="/admin/qr-showcases" element={
+                <ProtectedRoute allowedRoles={['super_admin']} requiredPermissions={["payments.read"]}><AdminQrShowcases /></ProtectedRoute>
               } />
               <Route path="/admin/promo-codes" element={
                 <ProtectedRoute allowedRoles={['super_admin']}><PromoCodes /></ProtectedRoute>

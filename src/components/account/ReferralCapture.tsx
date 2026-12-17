@@ -1,4 +1,5 @@
 import { useReferralCapture } from "@/hooks/useReferrals";
+import { useShowcaseCapture } from "@/lib/showcases";
 
 /**
  * Renders nothing; exists so the referral code that arrives on a shared link
@@ -10,5 +11,7 @@ import { useReferralCapture } from "@/hooks/useReferrals";
  */
 export function ReferralCapture() {
   useReferralCapture();
+  // A hotel guest who scanned a room's QR before signing in (lib/showcases).
+  useShowcaseCapture();
   return null;
 }
