@@ -22,6 +22,8 @@ export const adminRoutes = {
   superAdminPromotions: "/admin/promotions",
   superAdminDiscounts: "/admin/discounts",
   superAdminCollections: "/admin/collections",
+  /** Our own QR codes for hotel rooms: picked offers at a lower commission. */
+  superAdminQrShowcases: "/admin/qr-showcases",
   superAdminDelivery: "/admin/delivery",
   superAdminMarketplaceSubscriptions: "/admin/marketplace/subscriptions",
   superAdminTransport: "/admin/transport",

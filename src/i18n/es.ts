@@ -1918,6 +1918,7 @@ export const ES: Record<string, string> = {
   "New damage, if any — leave empty if none": "Daños nuevos, si los hay; déjalo vacío si no hay",
   "New date *": "Nueva fecha *",
   "New discount": "Nuevo descuento",
+  "Discount type": "Tipo de descuento",
   "New food subscription": "Nueva suscripción de comida",
   "New group": "Nuevo grupo",
   "New here? {first}{per} for {n}": "¿Eres nuevo? {first}{per} por {n}",
@@ -4329,4 +4330,10 @@ export const ES: Record<string, string> = {
   "That address is taken by the site itself.": "Esa dirección la usa el propio sitio.",
   "Your own site: {views} visits · {wa} WhatsApp taps": "Tu propio sitio: {views} visitas · {wa} toques en WhatsApp",
   "Counter kit": "Kit para mostrador",
+  "QR showcases": "Vitrinas QR",
+  "Welcome": "Bienvenido",
+  "Room {room}": "Habitación {room}",
+  "This code is not active": "Este código no está activo",
+  "It may have been switched off. You can still browse everything on EverySub.": "Puede que lo hayan desactivado. Igual puedes ver todo en EverySub.",
+  "Have a look at everything on EverySub in the meantime.": "Mientras tanto, mira todo lo que hay en EverySub.",
 };

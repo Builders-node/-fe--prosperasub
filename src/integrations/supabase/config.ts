@@ -131,6 +131,9 @@ const EDGE_ROUTES: RegExp[] = [
   /^\/admin\/promotions(\/settings|\/grant|\/[^/]+\/end)?$/,
   // Home collections, admin side (Edge routes/collections.ts).
   /^\/admin\/collections(\/[^/]+(\/plans)?)?$/,
+  // QR showcases for hotel rooms (Edge routes/showcases.ts).
+  /^\/showcases\/(claim|[^/]+(\/visit)?)$/,
+  /^\/admin\/showcases(\/[^/]+(\/items)?)?$/,
   // Delivery zones, deliveries and couriers (Edge routes/delivery.ts).
   /^\/admin\/(delivery\/zones(\/[^/]+)?|deliveries(\/[^/]+)?|couriers(\/[^/]+)?)$/,
   /^\/courier\/deliveries(\/[^/]+)?$/,
