@@ -134,6 +134,8 @@ const EDGE_ROUTES: RegExp[] = [
   // QR showcases for hotel rooms (Edge routes/showcases.ts).
   /^\/showcases\/(claim|[^/]+(\/visit)?)$/,
   /^\/admin\/showcases(\/[^/]+(\/items)?)?$/,
+  // Partners of the public API, admin side (Edge routes/partner-api.ts).
+  /^\/admin\/api-partners(\/[^/]+(\/rotate-key)?)?$/,
   // Delivery zones, deliveries and couriers (Edge routes/delivery.ts).
   /^\/admin\/(delivery\/zones(\/[^/]+)?|deliveries(\/[^/]+)?|couriers(\/[^/]+)?)$/,
   /^\/courier\/deliveries(\/[^/]+)?$/,

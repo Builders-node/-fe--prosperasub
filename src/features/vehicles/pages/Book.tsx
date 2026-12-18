@@ -28,6 +28,7 @@ import { phoneError } from "@/components/patterns/CustomerPhone";
 import { useAddons } from "../hooks/useAddons";
 import { accountApi, supabaseDb } from "@/integrations/supabase/client";
 import { useUserUuid } from "@/hooks/useUserUuid";
+import { readAttribution } from "@/lib/attribution";
 import { useAuth } from "@/contexts/AuthContext";
 import { useVehicle } from "../hooks/useVehicles";
 import { calcRentalPrice, extraCost } from "../types/carRental";
@@ -211,6 +212,9 @@ export default function Book() {
         customer_whatsapp: whatsapp.trim() || undefined,
         delivery_address: address.trim() || undefined,
         delivery_notes: notes.trim() || undefined,
+        // A partner's checkout link (lib/attribution.ts); the API checks it.
+        partner: readAttribution()?.partner || undefined,
+        partner_ref: readAttribution()?.partner_ref || undefined,
       }),
     });
     const apiRow = viaApi.data as { id?: string; charged_cents?: number } | null;
