@@ -3,11 +3,46 @@
 > Marketplace for subscriptions, bookings and rentals from local businesses on Roatán, Bay Islands, Honduras: meal plans, house cleaning, diving and club memberships, healthcare, wellness, coffee and car rental. Paid up front by Lightning, Bitcoin, card or PayPal. English at https://everysub.net/discovery, Spanish at https://everysub.net/es/discovery.
 
 ## Services
+- [Food](https://everysub.net/services/food)
+- [Cleaning](https://everysub.net/services/cleaning)
+- [Healthcare](https://everysub.net/services/healthcare)
+- [Clubs & Sport](https://everysub.net/services/clubs)
+- [Lifestyle](https://everysub.net/services/entertainment)
+- [Pantry & Drinks](https://everysub.net/services/pantry)
 - [Car rental](https://everysub.net/vehicles)
 
 ## Businesses
+- [Spirit Origin Coffee](https://everysub.net/businesses/spirit-origin-coffee): First Bight, Roatán
+- [Car Wash](https://everysub.net/businesses/car-wash)
+- [Beach Club](https://everysub.net/businesses/beach-club): Pristine bay
+- [Ad Astra Clinic](https://everysub.net/businesses/ad-astra-clinic)
+- [Atlantis](https://everysub.net/businesses/atlantis)
+- [Apartment Cleaning Company](https://everysub.net/businesses/apartment-cleaning)
+- [Scuba Shop](https://everysub.net/businesses/scuba-shop): Pristine Bay, Roatán
+- [Massage Studio](https://everysub.net/businesses/massage)
+- [Elias Cuisine](https://everysub.net/businesses/elias-cuisine): Prospera Village, Main Kitchen Block
 
 ## Plans
+- [Coffee Every Day](https://everysub.net/plans/coffee-every-day-1023): $69 per month (Spirit Origin Coffee)
+- [Rescue Diver](https://everysub.net/plans/rescue-diver-1069): $265 (Scuba Shop)
+- [Monthly Car Wash](https://everysub.net/plans/monthly-car-wash-1071): $29 per month (Car Wash)
+- [Monthly unlimited diving](https://everysub.net/plans/monthly-unlimited-diving-1001): $120 per month (Scuba Shop)
+- [Scuba Refresher Course](https://everysub.net/plans/scuba-refresher-course-1009): $99 (Scuba Shop)
+- [Nitrox Certification](https://everysub.net/plans/nitrox-certification-1010): $198 (Scuba Shop)
+- [Try Scuba Diving](https://everysub.net/plans/try-scuba-diving-1025): $130 (Scuba Shop)
+- [Beach Club Membership](https://everysub.net/plans/beach-club-membership-1048): $75 per month (Beach Club)
+- [Meal Plan](https://everysub.net/plans/meal-plan-1060): $45 per week (Elias Cuisine)
+- [Advanced Open Water](https://everysub.net/plans/advanced-open-water-1061): $425 (Scuba Shop)
+- [Divemaster Training](https://everysub.net/plans/divemaster-training-1062): $1500 (Scuba Shop)
+- [After School Program](https://everysub.net/plans/after-school-program-1063): $25 per week (Scuba Shop)
+- [Apartment Cleaning](https://everysub.net/plans/apartment-cleaning-1073): $89 per month (Apartment Cleaning Company)
+- [Open Water Diver](https://everysub.net/plans/open-water-diver-1074): $395 (Scuba Shop)
+- [Hyundai Accent 2017](https://everysub.net/cars/hyundai-accent-2017-1001): $50 per day
+- [Hyundai Elantra 2018](https://everysub.net/cars/hyundai-elantra-2018-1002): $50 per day
+- [Nissan Rogue 2017](https://everysub.net/cars/nissan-rogue-2017-1003): $70 per day
+- [Toyota Raize 2024](https://everysub.net/cars/toyota-raize-2024-1004): $77 per day
+- [Hyundai Tucson 2023](https://everysub.net/cars/hyundai-tucson-2023-1005): $88 per day
+- [Nissan Pathfinder 2019](https://everysub.net/cars/nissan-pathfinder-2019-1006): $98 per day
 
 ## Guides
 - [Things to do in Roatán: the reef, beaches, nature and culture](https://everysub.net/guides/things-to-do-in-roatan): The best things to do in Roatán, Honduras: snorkel and dive the reef, West Bay and quieter beaches, wildlife parks, Garifuna Punta Gorda and the east end.

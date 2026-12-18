@@ -294,6 +294,276 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://everysub.net/collections/island-essentials</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/collections/learn-to-dive</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/collections/treat-yourself</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/collections/for-families</loc>
+    <lastmod>2026-11-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/services/food</loc>
+    <lastmod>2026-07-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/services/food"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/services/food"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/services/food"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/services/food</loc>
+    <lastmod>2026-07-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/services/food"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/services/food"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/services/food"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/services/cleaning</loc>
+    <lastmod>2026-07-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/services/cleaning"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/services/cleaning"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/services/cleaning"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/services/cleaning</loc>
+    <lastmod>2026-07-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/services/cleaning"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/services/cleaning"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/services/cleaning"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/services/healthcare</loc>
+    <lastmod>2026-09-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/services/healthcare"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/services/healthcare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/services/healthcare"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/services/healthcare</loc>
+    <lastmod>2026-09-10</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/services/healthcare"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/services/healthcare"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/services/healthcare"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/services/clubs</loc>
+    <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/services/clubs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/services/clubs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/services/clubs"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/services/clubs</loc>
+    <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/services/clubs"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/services/clubs"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/services/clubs"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/services/entertainment</loc>
+    <lastmod>2026-07-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/services/entertainment"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/services/entertainment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/services/entertainment"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/services/entertainment</loc>
+    <lastmod>2026-07-06</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/services/entertainment"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/services/entertainment"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/services/entertainment"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/services/pantry</loc>
+    <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/services/pantry"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/services/pantry"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/services/pantry"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/es/services/pantry</loc>
+    <lastmod>2026-11-04</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://everysub.net/services/pantry"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://everysub.net/es/services/pantry"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://everysub.net/services/pantry"/>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/businesses/spirit-origin-coffee</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/businesses/car-wash</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/businesses/beach-club</loc>
+    <lastmod>2026-11-07</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/businesses/ad-astra-clinic</loc>
+    <lastmod>2026-09-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/businesses/atlantis</loc>
+    <lastmod>2026-09-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/businesses/apartment-cleaning</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/businesses/scuba-shop</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/businesses/massage</loc>
+    <lastmod>2026-11-23</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/businesses/elias-cuisine</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/coffee-every-day-1023</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/rescue-diver-1069</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/monthly-car-wash-1071</loc>
+    <lastmod>2026-08-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/monthly-unlimited-diving-1001</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/scuba-refresher-course-1009</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/nitrox-certification-1010</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/try-scuba-diving-1025</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/beach-club-membership-1048</loc>
+    <lastmod>2026-08-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/meal-plan-1060</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/advanced-open-water-1061</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/divemaster-training-1062</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/after-school-program-1063</loc>
+    <lastmod>2026-11-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/apartment-cleaning-1073</loc>
+    <lastmod>2026-11-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/plans/open-water-diver-1074</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://everysub.net/for-business</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -332,5 +602,41 @@
     <loc>https://everysub.net/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/cars/hyundai-accent-2017-1001</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/cars/hyundai-elantra-2018-1002</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/cars/nissan-rogue-2017-1003</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/cars/toyota-raize-2024-1004</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/cars/hyundai-tucson-2023-1005</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://everysub.net/cars/nissan-pathfinder-2019-1006</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>

@@ -21,11 +21,11 @@ type Json = Record<string, any>;
 const SPEC_URL = `${EDGE_API_URL}/public/v1/openapi.json`;
 const METHODS = ["get", "post", "put", "patch", "delete"] as const;
 const METHOD_STYLE: Record<string, string> = {
-  get: "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300",
-  post: "bg-sky-500/15 text-sky-700 dark:text-sky-300",
-  put: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
-  patch: "bg-amber-500/15 text-amber-700 dark:text-amber-300",
-  delete: "bg-rose-500/15 text-rose-700 dark:text-rose-300",
+  get: "bg-positive/15 text-positive",
+  post: "bg-primary/15 text-primary",
+  put: "bg-attention/15 text-attention",
+  patch: "bg-attention/15 text-attention",
+  delete: "bg-negative/15 text-negative",
 };
 
 /** `code` and **bold** inside one line of the spec's description. */
