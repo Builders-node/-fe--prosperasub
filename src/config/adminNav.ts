@@ -11,7 +11,7 @@
 import {
   BarChart3, CalendarDays, DollarSign,
   BellRing, FileText, Layers, LayoutDashboard, MapPin, Megaphone, Sparkles, TicketPercent,
-  LifeBuoy, ShieldCheck, Users, Building2, CarFront, Star, Wrench, LayoutGrid, Tag, Truck, QrCode,
+  LifeBuoy, ShieldCheck, Users, Building2, CarFront, Star, Wrench, LayoutGrid, Tag, Truck, QrCode, Plug,
   Inbox, ListChecks, CreditCard, BadgePercent, Award } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { adminRoutes } from "./adminRoutes";
@@ -120,6 +120,8 @@ export const GROWTH_SECTION: NavSection = {
     { label: tr("Collections"), path: adminRoutes.superAdminCollections, icon: LayoutGrid,
       permissions: ["admin_settings.read"] },
     { label: tr("QR showcases"), path: adminRoutes.superAdminQrShowcases, icon: QrCode,
+      permissions: ["payments.read"] },
+    { label: tr("API partners"), path: adminRoutes.superAdminApiPartners, icon: Plug,
       permissions: ["payments.read"] },
     { label: tr("Promotions"), path: adminRoutes.superAdminPromotions, icon: Sparkles,
       permissions: ["payments.read"] },
