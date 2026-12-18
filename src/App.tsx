@@ -132,6 +132,8 @@ const AdminPromotions = lazy(() => import("./pages/admin/Promotions"));
 const AdminDiscounts = lazy(() => import("./pages/admin/Discounts"));
 const AdminCollections = lazy(() => import("./pages/admin/Collections"));
 const AdminQrShowcases = lazy(() => import("./pages/admin/QrShowcases"));
+const AdminApiPartners = lazy(() => import("./pages/admin/ApiPartners"));
+const Developers = lazy(() => import("./pages/Developers"));
 const AdminDelivery = lazy(() => import("./pages/admin/Delivery"));
 const Courier = lazy(() => import("./pages/Courier"));
 const AdminTags = lazy(() => import("./pages/admin/Tags"));
@@ -326,6 +328,7 @@ const App = () => {
                   but it only forwards here (or to the checkout for a renewal),
                   so a food plan is read on this page like every other. */}
               <Route path="/plans/:planId" element={<PlanDetail />} />
+              <Route path="/developers" element={<Developers />} />
               {/* The old address, with the service in it: still opens, and the
                   page replaces it with /plans/… */}
               <Route path="/services/:archetypeKey/plans/:planId" element={<PlanDetail />} />
@@ -484,6 +487,9 @@ const App = () => {
               } />
               <Route path="/admin/qr-showcases" element={
                 <ProtectedRoute allowedRoles={['super_admin']} requiredPermissions={["payments.read"]}><AdminQrShowcases /></ProtectedRoute>
+              } />
+              <Route path="/admin/api-partners" element={
+                <ProtectedRoute allowedRoles={['super_admin']} requiredPermissions={["payments.read"]}><AdminApiPartners /></ProtectedRoute>
               } />
               <Route path="/admin/promo-codes" element={
                 <ProtectedRoute allowedRoles={['super_admin']}><PromoCodes /></ProtectedRoute>
